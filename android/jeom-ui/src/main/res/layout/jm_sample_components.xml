@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/jm_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="날짜" />
+
+            <com.jeom.ui.DotCalendarView android:id="@+id/jm_calendar" android:layout_width="match_parent" android:layout_height="wrap_content" app:jmDate="2026-12-18" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="시간" />
+
+            <com.jeom.ui.DotTimePicker android:id="@+id/jm_time" android:layout_width="match_parent" android:layout_height="wrap_content" app:jmMinuteStep="5" app:jmTime="07:30" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="범위" />
+
+            <com.jeom.ui.DotRangeSlider android:id="@+id/jm_range" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="희망 온도" app:jmHigh="24" app:jmLow="18" app:jmMax="28" app:jmMin="14" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="그래프" />
+
+            <com.jeom.ui.DotChartView android:id="@+id/jm_chart" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="요일별 전력" app:jmCompare="4,3.6,3.9,4.8,5,5.9,6.2" app:jmLabels="월,화,수,목,금,토,일" app:jmUnit="kWh" app:jmValues="3.2,4.1,2.8,5.6,4.4,6.8,5.1" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="탭과 단계" />
+
+            <com.jeom.ui.DotTabs android:id="@+id/jm_tabs" android:layout_width="match_parent" android:layout_height="wrap_content" app:jmItems="전체,사진,문서" />
+
+            <com.jeom.ui.DotStepsView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" app:jmCurrent="1" app:jmItems="주문,배송 중,완료" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="체크와 라디오" />
+
+            <com.jeom.ui.DotCheckBox android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="알림 받기" />
+
+            <RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:checkedButton="@+id/jm_sort_recent">
+
+                <com.jeom.ui.DotRadioButton android:id="@id/jm_sort_recent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="최근 순" />
+
+                <com.jeom.ui.DotRadioButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="이름 순" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="수량과 별점" />
+
+            <com.jeom.ui.DotStepper android:id="@+id/jm_qty" android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmMax="20" app:jmValue="3" />
+
+            <com.jeom.ui.DotRatingView android:id="@+id/jm_rating" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:contentDescription="별점" app:jmPitch="3.4dp" app:jmRating="4" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="비밀번호" />
+
+            <com.jeom.ui.DotPinView android:id="@+id/jm_pin_view" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" app:jmCount="5" app:jmPitch="9dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="계기판" />
+
+            <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal">
+
+                <com.jeom.ui.DotGaugeView android:id="@+id/jm_gauge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="속도" app:jmPitch="10dp" app:jmValue="62" />
+
+                <com.jeom.ui.DotTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="62" app:jmPitch="8dp" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="소리" />
+
+            <com.jeom.ui.DotWaveView android:id="@+id/jm_wave" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="소리 파형" app:jmMarkIndex="13" app:jmRows="11" app:jmValues="0.2,0.5,0.7,0.6,0.3,0.2,0.5,0.8,0.7,0.4,0.2,0.4,0.8,1,0.7,0.3,0.2,0.3,0.5,0.4,0.2,0.4,0.7,0.8,0.6,0.3,0.4,0.6,0.7,0.5,0.3,0.2" />
+
+            <com.jeom.ui.DotMarqueeView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="다음 역은 서울역" app:jmCols="56" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:text="프로필과 배지" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <com.jeom.ui.DotAvatarView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmAccent="true" app:jmName="민지" app:jmPitch="7dp" />
+
+                <com.jeom.ui.DotAvatarView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" app:jmName="서준" app:jmPitch="7dp" />
+
+                <TextView style="@style/Jeom.Badge.On" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="새 글 12" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Jeom.Banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+
+            <com.jeom.ui.DotIconView android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" app:jmIcon="alert" app:jmPitch="2.6dp" />
+
+            <TextView style="@style/Jeom.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="연결이 끊겼어요" />
+        </LinearLayout>
+
+        <TextView style="@style/Jeom.Bubble.Me" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end" android:layout_marginBottom="12dp" android:text="오늘 우산 챙겨야 해?" />
+
+        <TextView style="@style/Jeom.Bubble" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="네, 오후 3시부터 비가 와요." />
+    </LinearLayout>
+</ScrollView>

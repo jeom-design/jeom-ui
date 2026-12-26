@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<resources>
+    <string name="jm_loading">불러오는 중</string>
+    <string name="jm_pin">%1$d자리 중 %2$d자리 입력</string>
+    <string name="jm_minus">하나 빼기</string>
+    <string name="jm_plus">하나 더하기</string>
+    <string name="jm_prev_month">이전 달</string>
+    <string name="jm_next_month">다음 달</string>
+    <string name="jm_month">%1$d년 %2$d월</string>
+    <string name="jm_day">%1$d월 %2$d일 %3$s요일</string>
+    <string name="jm_today">오늘</string>
+    <string name="jm_hour_up">시 올리기</string>
+    <string name="jm_hour_down">시 내리기</string>
+    <string name="jm_minute_up">분 올리기</string>
+    <string name="jm_minute_down">분 내리기</string>
+    <string name="jm_range">%1$s부터 %2$s까지</string>
+    <string name="jm_low_up">최솟값 올리기</string>
+    <string name="jm_low_down">최솟값 내리기</string>
+    <string name="jm_high_up">최댓값 올리기</string>
+    <string name="jm_high_down">최댓값 내리기</string>
+    <string name="jm_step_state">%1$d단계 중 %2$d단계, %3$s</string>
+    <string-array name="jm_week">
+        <item>일</item>
+        <item>월</item>
+        <item>화</item>
+        <item>수</item>
+        <item>목</item>
+        <item>금</item>
+        <item>토</item>
+    </string-array>
+</resources>

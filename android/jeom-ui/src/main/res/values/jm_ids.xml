@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<resources>
+    <item name="jm_action_low_up" type="id" />
+    <item name="jm_action_low_down" type="id" />
+    <item name="jm_action_high_up" type="id" />
+    <item name="jm_action_high_down" type="id" />
+</resources>

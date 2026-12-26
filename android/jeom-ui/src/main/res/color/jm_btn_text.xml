@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/jm_text_3" android:state_enabled="false" />
+    <item android:color="@color/jm_bg" />
+</selector>

@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEOM UI 아이콘</title>
+<link rel="stylesheet" href="jeom.css">
+<style>
+.wrap { max-width: 1160px; margin: 0 auto; padding: 32px 20px 96px; display: flex; flex-direction: column; gap: 32px; }
+.bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; } .bar .jm-search { flex: 1 1 260px; }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.icons button { min-height: 116px; padding: 16px 4px 12px; border: 1px solid transparent; border-radius: 18px; background: none; color: var(--jm-text); font: 400 13px/1.4 var(--jm-font); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+.icons button:hover { background: var(--jm-surface); border-color: var(--jm-line); } .icons small { display: block; font-size: 12px; color: var(--jm-text-2); }
+section[hidden], button[hidden] { display: none !important; }
+</style>
+</head>
+<body class="jm">
+<main class="wrap">
+  <h1 class="jm-title">아이콘 <span id="count"></span>개</h1>
+  <div class="bar"><label class="jm-search"><jm-icon name="search" pitch="2.2"></jm-icon><input class="jm-input" id="q" type="search" placeholder="구름, cloud" aria-label="아이콘 찾기"></label>
+    <div class="jm-seg" id="as" role="radiogroup" aria-label="복사할 코드"><button type="button" role="radio" value="html" aria-checked="true">HTML</button><button type="button" role="radio" value="xml" aria-checked="false" tabindex="-1">Android</button></div>
+    <div class="jm-seg" id="theme" role="radiogroup" aria-label="테마"><button type="button" role="radio" value="dark" aria-checked="true">어둡게</button><button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button></div></div>
+  <div id="groups" style="display:flex;flex-direction:column;gap:36px"></div>
+  <div class="jm-empty" id="none" hidden><jm-icon name="search" pitch="6"></jm-icon>맞는 아이콘이 없어요</div>
+  <footer class="jm-caption">JEOM UI 2.0 · <a href="licenses.txt" style="color:inherit">오픈소스 라이선스</a></footer>
+</main>
+<script src="jeom.js"></script>
+<script>
+const NAMES = {"날씨와 자연": {"sun": "해", "moon": "달", "cloud": "구름", "rain": "비", "snow": "눈", "storm": "번개", "wind": "바람", "umbrella": "우산", "drop": "물방울", "temp": "온도", "fire": "불", "tree": "나무", "leaf": "잎", "cat": "고양이", "zap": "빠르게"}, "미디어": {"play": "재생", "pause": "멈춤", "stop": "정지", "record": "녹음", "prev": "이전 곡", "next": "다음 곡", "shuffle": "섞기", "repeat": "반복", "volume": "소리", "mute": "음소거", "music": "음악", "mic": "마이크", "headphone": "헤드폰", "camera": "카메라", "image": "사진", "video": "동영상"}, "소통": {"chat": "대화", "call": "전화", "mail": "메일", "send": "보내기", "bell": "알림", "share": "공유", "link": "링크", "user": "사람", "users": "여러 명", "smile": "웃음", "like": "좋아요", "heart": "하트", "star": "별", "ai": "AI", "sparkle": "반짝임"}, "기기": {"phone": "휴대폰", "laptop": "노트북", "monitor": "모니터", "watch": "시계", "speaker": "스피커", "printer": "프린터", "keyboard": "키보드", "game": "게임", "cpu": "칩", "battery": "배터리", "plug": "플러그", "bulb": "전구", "wifi": "와이파이", "bluetooth": "무선 연결", "scan": "스캔", "qr": "QR"}, "장소와 이동": {"home": "집", "building": "건물", "store": "가게", "pin": "위치", "compass": "나침반", "globe": "지구", "flag": "깃발", "car": "자동차", "bus": "버스", "train": "기차", "plane": "비행기"}, "생활": {"cart": "장바구니", "bag": "가방", "card": "카드", "gift": "선물", "tag": "가격표", "coffee": "커피", "food": "식사", "pill": "약", "dumbbell": "운동", "bed": "침대", "book": "책", "trophy": "트로피", "clock": "시간", "alarm": "알람", "timer": "모래시계", "calendar": "달력"}, "동작": {"search": "검색", "plus": "더하기", "minus": "빼기", "check": "확인", "close": "닫기", "edit": "고치기", "copy": "복사", "save": "저장", "trash": "지우기", "download": "내려받기", "upload": "올리기", "undo": "되돌리기", "refresh": "새로 고침", "filter": "거르기", "expand": "펼치기", "collapse": "줄이기"}, "화살표와 메뉴": {"arrow": "오른쪽", "arrow-left": "왼쪽", "up": "위", "arrow-down": "아래", "back": "뒤로", "forward": "앞으로", "down": "열기", "menu": "메뉴", "more": "더 보기", "grid": "격자", "list": "목록", "up-small": "접기", "open": "새 창"}, "문서와 보안": {"file": "문서", "folder": "폴더", "bookmark": "책갈피", "chart": "차트", "code": "코드", "terminal": "터미널", "lock": "잠금", "unlock": "잠금 풀기", "key": "열쇠", "shield": "보호", "eye": "보기", "eye-off": "숨기기", "settings": "설정", "alert": "경고", "info": "정보", "help": "도움말"}};
+const $ = (id) => document.getElementById(id); let as = 'html';
+$('count').textContent = Object.keys(Jeom.icons).length;
+$('groups').innerHTML = Object.entries(NAMES).map(([g, m]) => `<section><h2 class="jm-subtitle" style="margin-bottom:14px">${g}</h2><div class="icons">${Object.entries(m).map(([n, k]) => `<button type="button" data-n="${n}" data-k="${k}"><jm-icon name="${n}" pitch="4"></jm-icon><span>${k}<small>${n}</small></span></button>`).join('')}</div></section>`).join('');
+$('q').addEventListener('input', () => {
+  const q = $('q').value.trim().toLowerCase(); let any = false;
+  document.querySelectorAll('#groups section').forEach((s) => { let on = false; s.querySelectorAll('button').forEach((b) => { b.hidden = !(b.dataset.n + ' ' + b.dataset.k).toLowerCase().includes(q); on = on || !b.hidden; }); s.hidden = !on; any = any || on; });
+  $('none').hidden = any;
+});
+$('as').addEventListener('change', (e) => { as = e.detail.value; });
+$('theme').addEventListener('change', (e) => { document.documentElement.dataset.theme = e.detail.value; });
+$('groups').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const n = b.dataset.n, code = as === 'html' ? `<jm-icon name="${n}"></jm-icon>` : `<com.jeom.ui.DotIconView\n    android:layout_width="wrap_content"\n    android:layout_height="wrap_content"\n    app:jmIcon="${n}" />`;
+  try { await navigator.clipboard.writeText(code); }
+  catch { const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  Jeom.toast(b.dataset.k + ' 코드를 복사했어요', { icon: 'copy', time: 1800 });
+});
+</script>
+</body>
+</html>

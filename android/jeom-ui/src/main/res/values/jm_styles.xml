@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<resources>
+    <dimen name="jm_space_1">4dp</dimen>
+    <dimen name="jm_space_2">8dp</dimen>
+    <dimen name="jm_space_3">12dp</dimen>
+    <dimen name="jm_space_4">16dp</dimen>
+    <dimen name="jm_space_5">24dp</dimen>
+    <dimen name="jm_space_6">32dp</dimen>
+    <dimen name="jm_space_7">48dp</dimen>
+    <dimen name="jm_radius_card">24dp</dimen>
+    <dimen name="jm_radius_field">14dp</dimen>
+
+    <!-- android.app.Activity용. AppCompat을 쓰면 README의 테마를 쓰세요. -->
+    <style name="Theme.Jeom" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/jm_bg</item>
+        <item name="android:statusBarColor">@color/jm_bg</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">@bool/jm_light_bars</item>
+        <item name="android:textColorPrimary">@color/jm_text</item>
+        <item name="android:textColorSecondary">@color/jm_text_2</item>
+        <item name="android:colorAccent">@color/jm_accent</item>
+    </style>
+
+    <style name="Jeom" />
+    <style name="Jeom.Title">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">@color/jm_text</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Jeom.Subtitle" parent="Jeom.Title">
+        <item name="android:textSize">18sp</item>
+    </style>
+    <style name="Jeom.Label" parent="Jeom.Title">
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Jeom.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/jm_text</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+    <style name="Jeom.Caption">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/jm_text_2</item>
+    </style>
+    <style name="Jeom.Card">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/jm_card</item>
+        <item name="android:padding">20dp</item>
+    </style>
+    <style name="Jeom.Button">
+        <item name="android:background">@drawable/jm_btn_primary</item>
+        <item name="android:textColor">@color/jm_btn_text</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Jeom.Button.Accent">
+        <item name="android:background">@drawable/jm_btn_accent</item>
+        <item name="android:textColor">@color/jm_on_accent</item>
+    </style>
+    <style name="Jeom.Button.Line">
+        <item name="android:background">@drawable/jm_btn_line</item>
+        <item name="android:textColor">@color/jm_text</item>
+    </style>
+    <!-- RadioButton이나 CheckBox에 씁니다 -->
+    <style name="Jeom.Chip">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/jm_chip</item>
+        <item name="android:textColor">@color/jm_chip_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">64dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+    <!-- 오류일 때 view.isActivated = true 로 두면 점선 테두리가 됩니다 -->
+    <style name="Jeom.Input">
+        <item name="android:background">@drawable/jm_input</item>
+        <item name="android:textColor">@color/jm_text</item>
+        <item name="android:textColorHint">@color/jm_text_3</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <!-- 배지 -->
+    <style name="Jeom.Badge">
+        <item name="android:background">@drawable/jm_badge</item>
+        <item name="android:textColor">@color/jm_text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">26dp</item>
+        <item name="android:paddingStart">11dp</item>
+        <item name="android:paddingEnd">11dp</item>
+    </style>
+    <style name="Jeom.Badge.On">
+        <item name="android:background">@drawable/jm_badge_on</item>
+        <item name="android:textColor">@color/jm_bg</item>
+    </style>
+    <!-- 경고 배너(가로 LinearLayout) -->
+    <style name="Jeom.Banner">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/jm_banner_alert</item>
+        <item name="android:padding">16dp</item>
+    </style>
+    <!-- 말풍선 -->
+    <style name="Jeom.Bubble" parent="Jeom.Body">
+        <item name="android:background">@drawable/jm_bubble</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+    <style name="Jeom.Bubble.Me">
+        <item name="android:background">@drawable/jm_bubble_me</item>
+        <item name="android:textColor">@color/jm_bg</item>
+    </style>
+    <!-- AlertDialog.Builder(this, R.style.ThemeOverlay_Jeom_Dialog) -->
+    <style name="ThemeOverlay.Jeom.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/jm_dialog</item>
+        <item name="android:textColorPrimary">@color/jm_text</item>
+        <item name="android:textColorSecondary">@color/jm_text_2</item>
+        <item name="android:textColorAlertDialogListItem">@color/jm_text</item>
+        <item name="android:colorAccent">@color/jm_accent_text</item>
+    </style>
+
+    <!-- DotSheet: 아래에서 올라오는 창 -->
+    <style name="ThemeOverlay.Jeom.Sheet" parent="android:Theme.Material.Dialog">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.62</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
+        <item name="android:textColorPrimary">@color/jm_text</item>
+        <item name="android:colorAccent">@color/jm_accent</item>
+    </style>
+    <!-- 표: TableRow 안의 TextView -->
+    <style name="Jeom.Cell" parent="Jeom.Body">
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+    <style name="Jeom.Cell.Head">
+        <item name="android:minHeight">36dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/jm_text_2</item>
+    </style>
+    <!-- 앱 상단 바의 제목 -->
+    <style name="Jeom.AppBarTitle" parent="Jeom.Label">
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">64dp</item>
+    </style>
+    <style name="Jeom.Button.Large">
+        <item name="android:minHeight">58dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:paddingStart">30dp</item>
+        <item name="android:paddingEnd">30dp</item>
+    </style>
+</resources>

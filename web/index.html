@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEOM UI 2.0 데모</title>
+<link rel="stylesheet" href="jeom.css">
+<style>
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 32px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.grid.widgets { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.wraprow { display: flex; flex-wrap: wrap; gap: 12px; }
+.icons { display: flex; flex-wrap: wrap; gap: 24px; }
+</style>
+</head>
+<body class="jm">
+<main class="wrap">
+  <header class="top">
+    <h1 style="margin:0"><jm-text value="JEOM UI" pitch="7"></jm-text></h1>
+    <div class="jm-seg" id="theme" role="radiogroup" aria-label="테마">
+      <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+      <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+      <button type="button" role="radio" value="auto" aria-checked="false" tabindex="-1">자동</button>
+    </div>
+  </header>
+
+  <section class="grid widgets" aria-label="위젯">
+    <article class="jm-card">
+      <div><div class="jm-label">시계</div><div class="jm-caption" id="date"></div></div>
+      <jm-text id="clock" value="00:00" pitch="9" grid></jm-text>
+      <jm-meter id="sec" value="0" max="60" cols="30" rows="2" pitch="7.5" aria-label="초"></jm-meter>
+      <div class="jm-card__foot"><span class="jm-caption">초</span><span class="jm-label" id="secn">0</span></div>
+    </article>
+    <article class="jm-card">
+      <div><div class="jm-label">걸음</div><div class="jm-caption">오늘</div></div>
+      <jm-text value="8214" pitch="9.5" grid></jm-text>
+      <jm-bars values="0,0,0,0,0,0,1,3,5,2,1,2,6,4,1,2,1,3,7,5,2,0,0,0" rows="7" mark="20" pitch="9.1"></jm-bars>
+      <div class="jm-card__foot"><span class="jm-caption">목표 10,000</span><span class="jm-label">82%</span></div>
+    </article>
+    <article class="jm-card">
+      <div><div class="jm-label">집중</div><div class="jm-caption">4회 중 2회</div></div>
+      <div style="position:relative;align-self:center"><jm-ring id="ring" value="61" pitch="9" radius="9" count="44"></jm-ring>
+        <div style="position:absolute;inset:0;display:grid;place-items:center"><jm-text id="ringt" value="61%" pitch="5.5"></jm-text></div></div>
+      <jm-slider id="ringv" value="61" cols="30" pitch="7.5" aria-label="집중 진행률"></jm-slider>
+    </article>
+    <article class="jm-card">
+      <div><div class="jm-label">기온</div><div class="jm-caption">서울, 약한 비</div></div>
+      <div class="between"><jm-icon name="rain" pitch="8"></jm-icon><jm-text value="7°" pitch="8"></jm-text></div>
+      <jm-line values="9,9,8,8,7,7,7,8,9,10,10,9,8,7,6,6,5,5,4,4,3,3,3,4" rows="7" pitch="9"></jm-line>
+      <div class="jm-card__foot"><span class="jm-caption">최고 10° 최저 3°</span><span class="jm-label">비 70%</span></div>
+    </article>
+  </section>
+
+  <section class="grid" aria-label="컴포넌트">
+    <div class="jm-card">
+      <h2 class="jm-subtitle">버튼</h2>
+      <div class="wraprow">
+        <button class="jm-btn" type="button">저장</button>
+        <button class="jm-btn jm-btn--accent" type="button"><jm-icon name="play" pitch="2"></jm-icon>시작</button>
+        <button class="jm-btn jm-btn--line" type="button">취소</button>
+        <button class="jm-btn jm-btn--line jm-btn--icon" type="button" aria-label="검색"><jm-icon name="search" pitch="2.2"></jm-icon></button>
+        <button class="jm-btn" type="button" disabled>사용 못 함</button>
+      </div>
+      <div class="wraprow" id="chips">
+        <button class="jm-chip" type="button" aria-pressed="true">걸음</button>
+        <button class="jm-chip" type="button" aria-pressed="false">수면</button>
+        <button class="jm-chip" type="button" aria-pressed="true">심박</button>
+      </div>
+    </div>
+    <div class="jm-card">
+      <h2 class="jm-subtitle">설정</h2>
+      <div>
+        <div class="jm-row"><jm-icon name="bell"></jm-icon><div class="jm-row__main">알림</div><jm-switch checked aria-label="알림"></jm-switch></div>
+        <div class="jm-row"><jm-icon name="sun"></jm-icon><div class="jm-row__main">자동 밝기</div><jm-switch aria-label="자동 밝기"></jm-switch></div>
+        <div class="jm-row"><jm-icon name="wifi"></jm-icon><div class="jm-row__main">연결 중</div><jm-loader></jm-loader></div>
+      </div>
+    </div>
+    <div class="jm-card">
+      <h2 class="jm-subtitle">입력</h2>
+      <div class="jm-field"><label for="a">이름</label><input class="jm-input" id="a" placeholder="예: 거실"></div>
+      <div class="jm-field"><label for="b">주소</label><input class="jm-input" id="b" value="192.168.0" aria-invalid="true" aria-describedby="be"><div id="be" class="jm-caption" style="display:flex;gap:10px;align-items:center"><jm-icon name="alert" pitch="1.8"></jm-icon>마지막 자리가 빠졌어요</div></div>
+    </div>
+  </section>
+
+  <section class="jm-card">
+    <h2 class="jm-subtitle"><label for="typed">글자를 점으로</label></h2>
+    <input class="jm-input" id="typed" value="안녕 2026" maxlength="14">
+    <div style="overflow-x:auto;padding:8px 0"><jm-text id="typedt" value="안녕 2026" pitch="8" grid style="max-width:none"></jm-text></div>
+  </section>
+
+  <p class="wraprow" style="margin:0"><a class="jm-btn jm-btn--line" href="components.html">컴포넌트 모음<jm-icon name="forward" pitch="2"></jm-icon></a> <a class="jm-btn jm-btn--line" href="icons.html">아이콘 찾기<jm-icon name="forward" pitch="2"></jm-icon></a> <a class="jm-btn jm-btn--line" href="layout.html">화면 틀<jm-icon name="forward" pitch="2"></jm-icon></a></p>
+  <section class="jm-card"><h2 class="jm-subtitle">아이콘</h2><div class="icons" id="icons"></div></section>
+  <footer class="jm-caption">JEOM UI 2.0 · <a href="licenses.txt" style="color:inherit">오픈소스 라이선스</a></footer>
+</main>
+<script src="jeom.js"></script>
+<script src="jeom-hangul.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$('theme').addEventListener('change', (e) => { document.documentElement.dataset.theme = e.detail.value; });
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('.jm-chip'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+$('ringv').addEventListener('input', (e) => { $('ring').value = e.target.value; $('ringt').value = e.target.value + '%'; });
+$('typed').addEventListener('input', (e) => { $('typedt').value = e.target.value; });
+$('icons').innerHTML = Object.keys(Jeom.icons).map((k) => `<jm-icon name="${k}" pitch="3.6" aria-label="${k}"></jm-icon>`).join('');
+const tick = () => { const d = new Date(); $('clock').value = d.toTimeString().slice(0, 5); $('sec').value = d.getSeconds(); $('secn').textContent = d.getSeconds(); $('date').textContent = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' }); };
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

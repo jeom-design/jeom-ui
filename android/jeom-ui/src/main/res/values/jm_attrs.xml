@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<resources>
+    <attr name="jmPitch" format="dimension" />
+    <attr name="jmValues" format="string" />
+    <attr name="jmValue" format="float" />
+    <attr name="jmMin" format="float" />
+    <attr name="jmMax" format="float" />
+    <attr name="jmRows" format="integer" />
+    <attr name="jmCols" format="integer" />
+    <attr name="jmMarkIndex" format="integer" />
+    <attr name="jmStep" format="float" />
+    <attr name="jmItems" format="string" />
+    <attr name="jmLabels" format="string" />
+    <attr name="jmAccent" format="boolean" />
+    <attr name="jmIcon" format="string" />
+    <attr name="jmRadius" format="integer" />
+    <attr name="jmCount" format="integer" />
+
+    <declare-styleable name="DotView">
+        <attr name="jmPitch" />
+        <attr name="jmOffColor" format="color" />
+        <attr name="jmControlColor" format="color" />
+        <attr name="jmDimColor" format="color" />
+        <attr name="jmOnColor" format="color" />
+        <attr name="jmAccentColor" format="color" />
+    </declare-styleable>
+    <declare-styleable name="DotTextView">
+        <attr name="android:text" />
+        <attr name="jmGrid" format="boolean" />
+        <attr name="jmMarkStart" format="integer" />
+        <attr name="jmMarkEnd" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="DotIconView">
+        <attr name="jmIcon" />
+        <attr name="jmAccent" />
+    </declare-styleable>
+    <declare-styleable name="DotBarsView">
+        <attr name="jmValues" />
+        <attr name="jmRows" />
+        <attr name="jmMax" />
+        <attr name="jmMarkIndex" />
+        <attr name="jmBar" format="integer" />
+        <attr name="jmGap" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="DotLineView">
+        <attr name="jmValues" />
+        <attr name="jmRows" />
+        <attr name="jmMin" />
+        <attr name="jmMax" />
+    </declare-styleable>
+    <declare-styleable name="DotMeterView">
+        <attr name="jmValue" />
+        <attr name="jmMax" />
+        <attr name="jmCols" />
+        <attr name="jmRows" />
+    </declare-styleable>
+    <declare-styleable name="DotRingView">
+        <attr name="jmValue" />
+        <attr name="jmMax" />
+        <attr name="jmCount" />
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotHeatView">
+        <attr name="jmValues" />
+        <attr name="jmCols" />
+        <attr name="jmMarkIndex" />
+    </declare-styleable>
+    <declare-styleable name="DotSwitch">
+        <attr name="android:checked" />
+    </declare-styleable>
+    <declare-styleable name="DotSlider">
+        <attr name="jmValue" />
+        <attr name="jmMin" />
+        <attr name="jmMax" />
+        <attr name="jmCols" />
+        <attr name="jmStep" />
+    </declare-styleable>
+    <declare-styleable name="DotGaugeView">
+        <attr name="jmValue" />
+        <attr name="jmMax" />
+        <attr name="jmCount" />
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotAvatarView">
+        <attr name="jmAccent" />
+        <attr name="jmName" format="string" />
+    </declare-styleable>
+    <declare-styleable name="DotWaveView">
+        <attr name="jmValues" />
+        <attr name="jmRows" />
+        <attr name="jmMarkIndex" />
+    </declare-styleable>
+    <declare-styleable name="DotPinView">
+        <attr name="jmCount" />
+    </declare-styleable>
+    <declare-styleable name="DotRatingView">
+        <attr name="jmCount" />
+        <attr name="jmIcon" />
+        <attr name="jmRating" format="integer" />
+        <attr name="jmReadOnly" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="DotMarqueeView">
+        <attr name="android:text" />
+        <attr name="jmCols" />
+    </declare-styleable>
+    <declare-styleable name="DotStepper">
+        <attr name="jmValue" />
+        <attr name="jmMin" />
+        <attr name="jmMax" />
+    </declare-styleable>
+    <declare-styleable name="DotRangeSlider">
+        <attr name="jmLow" format="float" />
+        <attr name="jmHigh" format="float" />
+        <attr name="jmMin" />
+        <attr name="jmMax" />
+        <attr name="jmStep" />
+        <attr name="jmCols" />
+    </declare-styleable>
+    <declare-styleable name="DotCalendarView">
+        <attr name="jmDate" format="string" />
+    </declare-styleable>
+    <declare-styleable name="DotTimePicker">
+        <attr name="jmTime" format="string" />
+        <attr name="jmMinuteStep" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="DotTabs">
+        <attr name="jmItems" />
+        <attr name="jmSelected" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="DotStepsView">
+        <attr name="jmItems" />
+        <attr name="jmCurrent" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="DotChartView">
+        <attr name="jmValues" />
+        <attr name="jmLabels" />
+        <attr name="jmMax" />
+        <attr name="jmRows" />
+        <attr name="jmCompare" format="string" />
+        <attr name="jmUnit" format="string" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEOM UI 컴포넌트 모음</title>
+<link rel="stylesheet" href="jeom.css">
+<style>
+.wrap { max-width: 1160px; margin: 0 auto; padding: 32px 20px 96px; display: flex; flex-direction: column; gap: 28px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 20px; }
+.grid > *, .wide { min-width: 0; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keys button { min-height: 56px; border: 0; border-radius: 16px; background: var(--jm-surface-2); display: grid; place-items: center; cursor: pointer; }
+.over { position: relative; align-self: center; } .over > :last-child { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; }
+</style>
+</head>
+<body class="jm">
+<main class="wrap">
+  <header class="top"><h1 class="jm-title">컴포넌트 모음</h1>
+    <div class="jm-seg" id="theme" role="radiogroup" aria-label="테마"><button type="button" role="radio" value="dark" aria-checked="true">어둡게</button><button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button></div></header>
+
+  <div class="grid">
+    <section class="jm-card"><h2 class="jm-subtitle">체크와 라디오</h2>
+      <div><label class="jm-option"><input class="jm-check" type="checkbox" checked>알림 받기</label><label class="jm-option"><input class="jm-check" type="checkbox">자동 업데이트</label><label class="jm-option"><input class="jm-check" type="checkbox" id="mixed">일부만 선택</label></div>
+      <div role="radiogroup" aria-label="정렬"><label class="jm-option"><input class="jm-check" type="radio" name="sort" checked>최근 순</label><label class="jm-option"><input class="jm-check" type="radio" name="sort">이름 순</label></div></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">수량과 별점</h2>
+      <div><jm-stepper id="qty" value="3" min="0" max="20" aria-label="수량"></jm-stepper></div>
+      <jm-rating id="rate" value="4" pitch="3.4" aria-label="별점"></jm-rating>
+      <jm-rating value="3" icon="heart" pitch="2.6" readonly></jm-rating></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">비밀번호</h2>
+      <jm-pin id="pin" value="0" length="4" pitch="8" style="align-self:center" aria-live="polite"></jm-pin>
+      <div class="keys" id="keys"></div></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">검색, 목록, 메모</h2>
+      <label class="jm-search"><jm-icon name="search" pitch="2.2"></jm-icon><input class="jm-input" type="search" placeholder="기기나 장소 찾기" aria-label="검색"></label>
+      <div class="jm-field"><label for="room">방</label><select class="jm-input" id="room"><option>거실</option><option>침실</option><option>부엌</option></select></div>
+      <div class="jm-field"><label for="memo">메모</label><textarea class="jm-input" id="memo" placeholder="남길 말을 적어 주세요"></textarea></div></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">날짜</h2><jm-date id="date" value="2026-12-18" min="2026-12-05"></jm-date></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">시간과 범위</h2>
+      <jm-time id="time" value="07:30" step="5" aria-label="일어날 시간" style="align-self:center"></jm-time>
+      <div class="line" style="justify-content:space-between"><jm-text id="rt" value="18-24°" pitch="4.6"></jm-text><span class="jm-caption">희망 온도</span></div>
+      <jm-range id="range" value="18,24" min="14" max="28" cols="32" pitch="9" aria-label="희망 온도"></jm-range></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">버튼 크기와 상태</h2>
+      <div class="line"><button class="jm-btn jm-btn--lg" type="button">크게</button><button class="jm-btn" type="button">보통</button><button class="jm-btn jm-btn--sm" type="button">작게</button></div>
+      <div class="line"><button class="jm-btn jm-btn--accent" type="button" id="busy">저장하기</button><button class="jm-btn jm-btn--line" type="button" disabled>사용 못 함</button></div>
+      <div class="jm-field"><label for="nick">별명</label><input class="jm-input" id="nick" maxlength="12" value="점돌이" aria-describedby="nickh"><div class="jm-help" id="nickh"><jm-icon name="check" pitch="1.8"></jm-icon>쓸 수 있는 별명이에요<span class="end" id="nickc">3 / 12</span></div></div>
+      <div class="jm-field"><label for="ro">계정</label><input class="jm-input" id="ro" value="바꿀 수 없음" disabled></div></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">파일 올리기</h2>
+      <label class="jm-drop"><input type="file" id="file"><jm-icon name="folder" pitch="3.4"></jm-icon><span id="fname">파일을 고르세요</span></label></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">창과 알림</h2>
+      <div class="line"><button class="jm-btn" type="button" data-jm-open="dlg">대화상자</button><button class="jm-btn jm-btn--line" type="button" data-jm-open="sheet">아래 창</button><button class="jm-btn jm-btn--line" type="button" id="toast">알림</button></div>
+      <div class="line"><details class="jm-menu"><summary class="jm-btn jm-btn--line">메뉴<jm-icon name="down" pitch="2"></jm-icon></summary><div class="jm-menu__list" style="left:0;right:auto"><button type="button"><jm-icon name="share" pitch="2.2"></jm-icon>공유</button><button type="button"><jm-icon name="download" pitch="2.2"></jm-icon>내려받기</button><button type="button"><jm-icon name="trash" pitch="2.2"></jm-icon>지우기</button></div></details>
+        <button class="jm-btn jm-btn--line jm-btn--icon" type="button" aria-label="새로 고침" data-tip="새로 고침"><jm-icon name="refresh" pitch="2.2"></jm-icon></button></div>
+      <div class="jm-banner jm-banner--alert"><jm-icon name="alert"></jm-icon><div class="jm-banner__main">연결이 끊겼어요<div class="jm-caption">와이파이를 확인해 주세요</div></div></div></section>
+  </div>
+
+  <div class="grid">
+    <section class="jm-card"><h2 class="jm-subtitle">탭, 경로, 쪽 번호</h2>
+      <div class="jm-tabs" role="tablist" aria-label="보관함"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">전체</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">사진</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">문서</button></div>
+      <div id="p1" role="tabpanel" aria-labelledby="t1">모두 128개</div><div id="p2" role="tabpanel" aria-labelledby="t2" hidden>사진 96개</div><div id="p3" role="tabpanel" aria-labelledby="t3" hidden>문서 32개</div>
+      <nav aria-label="경로"><ol class="jm-path"><li><a href="#">집</a></li><li><a href="#">2층</a></li><li aria-current="page">침실</li></ol></nav>
+      <nav class="jm-pages" aria-label="쪽"><a href="#" aria-label="이전 쪽"><jm-icon name="back" pitch="2"></jm-icon></a><a href="#">1</a><a href="#" aria-current="page">2</a><a href="#">3</a><a href="#" aria-label="다음 쪽"><jm-icon name="forward" pitch="2"></jm-icon></a></nav></section>
+
+    <section class="jm-card"><h2 class="jm-subtitle">단계와 배지</h2>
+      <ol class="jm-steps"><li class="done">주문</li><li aria-current="step">배송 중</li><li>완료</li></ol>
+      <div class="line"><span class="jm-badge jm-badge--on">새 글 12</span><span class="jm-badge">초안</span><span class="jm-badge jm-badge--line">보관</span><span class="jm-badge jm-badge--live">방송 중</span></div>
+      <div><details class="jm-fold" open><summary>언제 도착하나요?<jm-icon name="plus" pitch="2.2"></jm-icon></summary><p>오늘 오후 6시 전에 도착해요.</p></details><details class="jm-fold"><summary>주소를 바꿀 수 있나요?<jm-icon name="plus" pitch="2.2"></jm-icon></summary><p>배송이 시작되기 전까지 바꿀 수 있어요.</p></details></div></section>
+  </div>
+
+  <section class="jm-card wide"><h2 class="jm-subtitle">표</h2><div class="jm-scroll" tabindex="0" role="region" aria-label="기기 표"><table class="jm-table"><thead><tr><th>기기</th><th>장소</th><th>최근 7일</th><th class="num">전력</th></tr></thead><tbody>
+    <tr><td><span class="line"><jm-icon name="sun"></jm-icon>조명</span></td><td>거실</td><td><jm-bars values="2,3,3,2,4,3,3" rows="4" max="4" mark="6"></jm-bars></td><td class="num">42W</td></tr>
+    <tr><td><span class="line"><jm-icon name="rain"></jm-icon>가습기</span></td><td>침실</td><td><jm-bars values="1,1,2,3,3,4,2" rows="4" max="4" mark="6"></jm-bars></td><td class="num">28W</td></tr></tbody></table></div></section>
+
+  <div class="grid">
+    <section class="jm-card"><h2 class="jm-subtitle">비교 그래프</h2><jm-chart id="chart" grow values="3.2,4.1,2.8,5.6,4.4,6.8,5.1" compare="4,3.6,3.9,4.8,5,5.9,6.2" labels="월,화,수,목,금,토,일" unit="kWh" aria-label="요일별 전력"></jm-chart><div class="jm-caption">막대에 올리거나 화살표 키로 값을 봅니다</div></section>
+    <section class="jm-card"><h2 class="jm-subtitle">움직임</h2><div class="line" style="justify-content:space-between"><jm-text id="mv" value="8214" pitch="9" grid></jm-text><button class="jm-btn jm-btn--line jm-btn--icon" type="button" id="go" aria-label="값 바꾸기"><jm-icon name="refresh" pitch="2.2"></jm-icon></button></div><jm-bars id="mb" grow values="2,5,3,7,4,8,6,3,5,7,2,4,6,8,5,3,6,4,7,5,3,6,8,4" rows="8" max="8" mark="13" pitch="12"></jm-bars><jm-meter id="mm" grow value="62" cols="24" rows="2" pitch="12" aria-label="진행률"></jm-meter></section>
+  </div>
+
+  <section class="jm-card wide"><h2 class="jm-subtitle">폼으로 보내기</h2>
+    <form id="form" class="grid" style="align-items:start"><div>
+      <label class="jm-option"><span style="flex:1">알림</span><jm-switch name="alarm" value="yes" checked></jm-switch></label>
+      <label class="jm-option"><span style="flex:1">인원</span><jm-stepper name="people" value="2" min="1" max="8" aria-label="인원"></jm-stepper></label>
+      <label class="jm-option"><span style="flex:1">별점</span><jm-rating name="stars" value="4" pitch="3" aria-label="별점"></jm-rating></label>
+      <div class="jm-option"><span>소리</span><jm-slider name="volume" value="40" cols="24" pitch="9" aria-label="소리" style="margin-left:auto"></jm-slider></div>
+      <div class="line" style="margin-top:14px"><button class="jm-btn" type="submit">보내기</button><button class="jm-btn jm-btn--line" type="reset">처음 값으로</button></div></div>
+      <div><div class="jm-caption">전송되는 값</div><pre id="out" style="margin:8px 0 0;font:400 14px/1.8 ui-monospace,monospace;white-space:pre-wrap"></pre></div></form></section>
+
+  <div class="grid">
+    <section class="jm-card"><h2 class="jm-subtitle">계기판</h2><div class="over"><jm-gauge id="gauge" value="62" pitch="10"></jm-gauge><div><jm-text id="gt" value="62" pitch="8"></jm-text><span class="jm-caption">km/h</span></div></div><jm-slider id="gs" value="62" cols="30" pitch="9" aria-label="속도"></jm-slider></section>
+    <section class="jm-card"><h2 class="jm-subtitle">소리와 재생</h2><jm-wave id="wave" rows="11" played="16" pitch="7"></jm-wave>
+      <div class="line"><jm-avatar name="밤 산책" accent pitch="8"></jm-avatar><div style="flex:1">밤 산책<div class="jm-caption">점과 선</div></div><button class="jm-btn jm-btn--icon" type="button" aria-label="멈춤"><jm-icon name="pause" pitch="2.2"></jm-icon></button></div></section>
+    <section class="jm-card"><h2 class="jm-subtitle">대화</h2><div class="jm-bubble jm-bubble--me">오늘 우산 챙겨야 해?</div><div class="jm-bubble">네, 오후 3시부터 비가 와요.</div><div class="line jm-caption"><jm-loader></jm-loader>생각하는 중</div></section>
+    <section class="jm-card"><h2 class="jm-subtitle">프로필과 자리 표시</h2><div class="line" style="gap:20px"><jm-avatar name="민지" accent pitch="7"></jm-avatar><jm-avatar name="서준" pitch="7"></jm-avatar><jm-avatar name="도윤" pitch="7"></jm-avatar><jm-avatar name="하린" pitch="7"></jm-avatar></div><span class="jm-skel"></span><span class="jm-skel" style="width:60%"></span></section>
+    <section class="jm-card"><h2 class="jm-subtitle">빈 화면</h2><div class="jm-empty"><jm-icon name="folder" pitch="6"></jm-icon><div class="jm-label">아직 기록이 없어요</div><button class="jm-btn jm-btn--accent" type="button"><jm-icon name="plus" pitch="2"></jm-icon>기록 추가</button></div></section>
+  </div>
+  <section class="jm-card wide"><h2 class="jm-subtitle">전광판</h2><jm-marquee value="다음 역은 서울역" cols="120" pitch="9"></jm-marquee></section>
+  <footer class="jm-caption">JEOM UI 2.0 · <a href="licenses.txt" style="color:inherit">오픈소스 라이선스</a></footer>
+</main>
+
+<dialog class="jm-dialog" id="dlg" aria-labelledby="dlgt"><jm-icon name="trash" pitch="3.4"></jm-icon><h2 class="jm-subtitle" id="dlgt" style="margin-top:18px">기록을 지울까요?</h2><p class="jm-caption" style="margin:8px 0 0">지운 기록은 되돌릴 수 없어요.</p><div class="jm-dialog__foot"><button class="jm-btn jm-btn--line" type="button" data-jm-close>취소</button><button class="jm-btn" type="button" data-jm-close>지우기</button></div></dialog>
+<dialog class="jm-sheet" id="sheet" aria-label="정렬"><div role="radiogroup" aria-label="정렬"><label class="jm-option"><input class="jm-check" type="radio" name="s2" checked>최근 순</label><label class="jm-option"><input class="jm-check" type="radio" name="s2">많이 쓴 순</label></div><div class="jm-dialog__foot"><button class="jm-btn" type="button" data-jm-close>적용</button></div></dialog>
+
+<script src="jeom.js"></script>
+<script src="jeom-hangul.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$('theme').addEventListener('change', (e) => { document.documentElement.dataset.theme = e.detail.value; });
+$('mixed').indeterminate = true;
+$('range').addEventListener('input', (e) => { $('rt').value = e.target.value.replace(',', '-') + '°'; });
+$('busy').addEventListener('click', (e) => { const b = e.currentTarget; Jeom.busy(b, true); setTimeout(() => { Jeom.busy(b, false); Jeom.toast('저장했어요', { icon: 'check' }); }, 1600); });
+$('nick').addEventListener('input', (e) => { $('nickc').textContent = e.target.value.length + ' / 12'; });
+const any = (n) => Math.floor(Math.random() * n);
+$('go').addEventListener('click', () => { $('mv').value = String(1000 + any(9000)); $('mb').values = Array.from({ length: 24 }, () => 1 + any(8)); $('mm').value = 10 + any(90); });
+const show = () => { $('out').textContent = [...new FormData($('form'))].map(([k, v]) => k + ' = ' + v).join('\n'); };
+$('form').addEventListener('submit', (e) => { e.preventDefault(); show(); Jeom.toast('보냈어요', { icon: 'send' }); }); $('form').addEventListener('change', show); $('form').addEventListener('reset', () => setTimeout(show)); show();
+$('toast').addEventListener('click', () => Jeom.toast('저장했어요', { icon: 'check' }));
+$('gs').addEventListener('input', (e) => { $('gauge').value = e.target.value; $('gt').value = e.target.value; });
+$('file').addEventListener('change', (e) => { if (e.target.files[0]) $('fname').textContent = e.target.files[0].name; });
+$('wave').values = Array.from({ length: 40 }, (_, i) => (.15 + .8 * Math.abs(Math.sin(i * .55) * Math.cos(i * .21 + .4))).toFixed(2));
+$('keys').innerHTML = [...'123456789', 'back', '0', 'check'].map((k) => `<button type="button" data-k="${k}" aria-label="${{ back: '지우기', check: '확인' }[k] || k}">${k.length > 1 ? `<jm-icon name="${k}" pitch="2.4"></jm-icon>` : `<jm-text value="${k}" pitch="3.6" aria-hidden="true"></jm-text>`}</button>`).join('');
+let n = 0; $('keys').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; n = b.dataset.k === 'back' ? Math.max(0, n - 1) : b.dataset.k === 'check' ? 0 : Math.min(4, n + 1); $('pin').value = n; });
+</script>
+</body>
+</html>

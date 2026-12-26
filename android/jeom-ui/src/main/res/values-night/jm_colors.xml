@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<!-- 어두운 테마 -->
+<resources>
+    <color name="jm_bg">#0A0A0B</color>
+    <color name="jm_surface">#161618</color>
+    <color name="jm_surface_2">#212124</color>
+    <color name="jm_line">#2A2A2E</color>
+    <color name="jm_text">#F5F5F5</color>
+    <color name="jm_text_2">#A6A6AD</color>
+    <color name="jm_text_3">#8A8A91</color>
+    <color name="jm_dot_off">#2A2A2E</color>
+    <color name="jm_control">#6E6E75</color>
+    <color name="jm_dot_dim">#3F6A87</color>
+    <color name="jm_dot_on">#F5F5F5</color>
+    <color name="jm_accent">#7EC8F8</color>
+    <color name="jm_accent_text">#7EC8F8</color>
+    <color name="jm_on_accent">#0A0A0B</color>
+    <bool name="jm_light_bars">false</bool>
+</resources>
