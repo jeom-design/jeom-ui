@@ -3,6 +3,8 @@
 
 블랙과 화이트, 하늘색 하나로 그리는 도트 매트릭스 디자인 시스템입니다. 웹(HTML·CSS·JS)과 Android(Kotlin, XML View)가 같은 글꼴, 아이콘, 색, 그래프 규칙을 씁니다.
 
+[Website](https://jeom-design.github.io/) · [Documentation](https://jeom-design.github.io/start.html) · [Components](https://jeom-design.github.io/components.html)
+
 ## 2.0에서 달라진 점
 
 - **꺼진 조작 요소가 보입니다.** 새 토큰 `control`이 배경과 3:1 이상 차이 납니다. 그래프의 빈 점은 그대로 `dot-off`입니다.
