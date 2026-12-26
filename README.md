@@ -1,4 +1,5 @@
 # JEOM UI 2.0
+<img width="2048" height="746" alt="jeom-wordmark-dark-2048w" src="https://github.com/user-attachments/assets/3c030fc7-f766-40b1-9d2e-b171d726422a" />
 
 블랙과 화이트, 하늘색 하나로 그리는 도트 매트릭스 디자인 시스템입니다. 웹(HTML·CSS·JS)과 Android(Kotlin, XML View)가 같은 글꼴, 아이콘, 색, 그래프 규칙을 씁니다.
 
