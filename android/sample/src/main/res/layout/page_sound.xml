@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="소리 설정" />
+
+        <TextView style="@style/Jeom.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="켜면 이 앱의 모든 컴포넌트에서 소리가 납니다. 무음이나 진동 모드에서는 나지 않습니다." />
+
+        <com.jeom.ui.DotListRow android:id="@+id/sound_on" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:jmIcon="volume" android:text="효과음" app:jmTrailing="toggle" />
+
+        <com.jeom.ui.DotSlider android:id="@+id/sound_volume" android:layout_width="match_parent" android:layout_height="wrap_content" app:jmValue="100" app:jmStep="10" android:contentDescription="효과음 크기" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="효과음" />
+
+        <TextView style="@style/Jeom.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="누르면 하나씩 들어 볼 수 있습니다." />
+
+        <LinearLayout android:id="@+id/sound_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="vertical" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="벨소리와 알람" />
+
+        <TextView style="@style/Jeom.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="누르면 되풀이하고, 다시 누르면 멈춥니다. 알람은 벨소리보다 큽니다." />
+
+        <LinearLayout android:id="@+id/sound_loops" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="vertical" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="알림" />
+
+        <TextView style="@style/Jeom.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="소리가 나는 알림 채널로 보냅니다." />
+
+        <com.jeom.ui.DotButton style="@style/Jeom.Button" android:id="@+id/sound_notify" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="톡 알림 보내기" />
+    </LinearLayout>
+</LinearLayout>

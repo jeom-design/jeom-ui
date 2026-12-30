@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEOM UI 사운드</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="jeom.css">
+<style>
+main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 48px; }
+header, .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+section { display: flex; flex-direction: column; gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+.cards > * { min-width: 0; }
+.wide { grid-template-columns: minmax(0, 1fr); }
+.score { display: block; width: 100%; height: auto; }
+.play { flex: none; }
+.desc { margin: 4px 0 0; max-width: 60ch; }
+.file { overflow-wrap: anywhere; }
+.pads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 20px; }
+.set { margin: 12px 0 -4px; }
+.pad { align-items: flex-start; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: transform .15s var(--jm-ease); }
+.pad:active { transform: scale(.97); }
+.pad[data-on] { --jm-dot-on: var(--jm-accent); border-color: var(--jm-accent); }
+@media (prefers-reduced-motion: reduce) { .pad { transition: none; } .pad:active { transform: none; } }
+.set { font-size: 15px; font-weight: 500; }
+.try { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; } .try > * { min-width: 0; }
+.mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; } .line { display: flex; flex-wrap: wrap; gap: 12px; }
+.vol { display: flex; align-items: center; gap: 16px; }
+</style>
+</head>
+<body class="jm">
+<main>
+  <a href="index.html" aria-label="JEOM UI 첫 화면" style="align-self:flex-start;padding:10px 0"><svg class="logo" viewBox="39 37 422 106" height="24" role="img" aria-label="JEOM UI 로고" style="display:block;color:var(--jm-text)"><path transform="translate(31.916 140) scale(0.141 -0.141)" d="M301.64019775390625 -16Q226.67999267578125 -16 171.99990844726562 17.260040283203125Q117.31982421875 50.52008056640625 87.85980224609375 109.08013916015625Q58.3997802734375 167.64019775390625 57.3997802734375 243.20025634765625L179.9605712890625 249.84027099609375Q181.28057861328125 171.04034423828125 212.96047973632812 131.200439453125Q244.640380859375 91.36053466796875 301.64019775390625 91.36053466796875Q360.3599853515625 91.36053466796875 392.3798828125 132.12039184570312Q424.3997802734375 172.8802490234375 424.3997802734375 251.840087890625V710H545.6005859375V251.840087890625Q545.6005859375 169.88006591796875 515.2005310058594 109.58004760742188Q484.80047607421875 49.280029296875 430.3003845214844 16.6400146484375Q375.80029296875 -16 301.64019775390625 -16Z" fill="currentColor"></path><path transform="translate(129.521 140) scale(0.141 -0.141)" d="M82.3997802734375 0V710H554.0003662109375V602.6394653320312H203.6005859375V408.84027099609375H542.0003662109375V303.15972900390625H203.6005859375V107.36053466796875H562.0003662109375V0Z" fill="currentColor"></path><circle cx="280.544" cy="45.954" r="8.208" fill="var(--jm-accent)"></circle><circle cx="302.567" cy="51.855" r="8.208" fill="currentColor"></circle><circle cx="318.688" cy="67.977" r="8.208" fill="currentColor"></circle><circle cx="324.589" cy="90" r="8.208" fill="currentColor"></circle><circle cx="318.688" cy="112.023" r="8.208" fill="currentColor"></circle><circle cx="302.567" cy="128.145" r="8.208" fill="currentColor"></circle><circle cx="280.544" cy="134.046" r="8.208" fill="currentColor"></circle><circle cx="258.521" cy="128.145" r="8.208" fill="currentColor"></circle><circle cx="242.399" cy="112.023" r="8.208" fill="currentColor"></circle><circle cx="236.498" cy="90" r="8.208" fill="currentColor"></circle><circle cx="242.399" cy="67.977" r="8.208" fill="currentColor"></circle><circle cx="258.521" cy="51.855" r="8.208" fill="currentColor"></circle><path transform="translate(345.296 140) scale(0.141 -0.141)" d="M82.3997802734375 0V710H246.560791015625L448.92022705078125 146.80120849609375L650.5996704101562 710H814.7606811523438V0H693.5598754882812V501.9989013671875L509.76031494140625 0.96002197265625H387.08013916015625L203.6005859375 501.9989013671875V0Z" fill="currentColor"></path></svg></a>
+  <header>
+    <h1 class="jm-title">사운드</h1>
+    <div class="jm-seg" id="theme" role="radiogroup" aria-label="테마"><button type="button" role="radio" value="dark" aria-checked="true">어둡게</button><button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button></div>
+  </header>
+  <section class="jm-card" aria-label="소리 설정" style="margin-top:-16px">
+    <jm-item icon="volume" label="효과음" help="처음에는 꺼져 있습니다. 켜면 이 페이지의 컴포넌트에서 소리가 납니다" switch id="toggle"></jm-item>
+    <div class="vol"><span class="jm-label">크기</span><jm-slider id="vol" value="100" cols="24" step="10" pitch="8" aria-label="소리 크기" data-jm-sound="off"></jm-slider></div>
+  </section>
+  <section aria-labelledby="h0"><div class="head"><h2 class="jm-subtitle" id="h0">컴포넌트로 들어 보기</h2><span class="jm-caption">위에서 효과음을 켜고 만져 보세요</span></div><div class="try">
+      <div class="jm-card"><h3 class="jm-label" style="margin:0">다이얼과 슬라이더</h3><div class="mid"><jm-dial value="24" min="16" max="30" step="0.5" pitch="6" aria-label="희망 온도"></jm-dial></div><jm-slider value="40" cols="28" pitch="9" aria-label="밝기"></jm-slider><div class="jm-caption">한 칸마다 눈금, 끝에 닿으면 끝 소리가 납니다.</div></div>
+      <div class="jm-card"><h3 class="jm-label" style="margin:0">휠</h3><div class="mid"><jm-wheel value="07" items="05,06,07,08,09,10,11,12" pitch="6" aria-label="시"></jm-wheel><jm-wheel value="30" items="00,10,20,30,40,50" pitch="6" aria-label="분"></jm-wheel></div></div>
+      <div class="jm-card"><h3 class="jm-label" style="margin:0">키패드</h3><div class="mid"><jm-keypad id="kp" length="4"></jm-keypad></div><div class="jm-caption">1234면 풀림, 아니면 틀림</div></div>
+      <div class="jm-card"><h3 class="jm-label" style="margin:0">패턴</h3><div class="mid"><jm-pattern id="pt" pitch="9"></jm-pattern></div><div class="jm-caption">ㄱ 모양(위 세 점, 오른쪽 아래로)이면 풀림</div></div>
+      <div class="jm-card"><h3 class="jm-label" style="margin:0">밀기와 길게 누르기</h3><jm-slide id="sl" pitch="6" aria-label="밀어서 결제"></jm-slide><div class="mid"><jm-hold id="hd" icon="trash" pitch="6" aria-label="길게 눌러 지우기"></jm-hold></div></div>
+      <div class="jm-card"><h3 class="jm-label" style="margin:0">고르기와 켜기</h3><jm-chips items="거실,침실,부엌" value="거실" aria-label="방"></jm-chips><jm-item icon="wifi" label="와이파이" switch checked></jm-item><div class="line"><jm-rating value="0" pitch="4" aria-label="별점"></jm-rating></div><details class="jm-fold"><summary>자세히</summary><p>열고 닫을 때도 소리가 납니다.</p></details></div>
+      <div class="jm-card"><h3 class="jm-label" style="margin:0">안내와 확인</h3><div class="line"><button class="jm-btn" type="button" id="ok">저장</button><button class="jm-btn jm-btn--line" type="button" id="del">지우기</button><button class="jm-btn jm-btn--line" type="button" id="tr">화면 전환</button></div><jm-textfield id="tf" label="이름" help="비우고 확인을 누르면 틀림 소리가 납니다"></jm-textfield><div class="line"><button class="jm-btn jm-btn--line" type="button" id="chk">확인</button></div></div>
+      <div class="jm-card"><h3 class="jm-label" style="margin:0">대화와 음성</h3><div class="line"><button class="jm-btn" type="button" data-jm-sound="send">보내기</button><button class="jm-btn jm-btn--line" type="button" data-jm-sound="receive">받기</button><button class="jm-btn jm-btn--line" type="button" id="mic" data-jm-sound="off">듣기 시작</button></div><jm-voice id="vc" cols="23" pitch="6.4"></jm-voice></div>
+    </div></section>
+  <section aria-labelledby="h4"><h2 class="jm-subtitle" id="h4">효과음</h2><h3 class="jm-label set">만지기</h3><div class="pads" id="touch" data-jm-sound="off"></div><h3 class="jm-label set">화면</h3><div class="pads" id="screen" data-jm-sound="off"></div><h3 class="jm-label set">상태와 결과</h3><div class="pads" id="result" data-jm-sound="off"></div><h3 class="jm-label set">대화와 기기</h3><div class="pads" id="talk" data-jm-sound="off"></div></section>
+  <section aria-labelledby="h1"><div class="head"><h2 class="jm-subtitle" id="h1">알림</h2></div><div class="cards" id="noti" data-jm-sound="off"></div></section>
+  <section aria-labelledby="h2"><div class="head"><h2 class="jm-subtitle" id="h2">벨소리</h2><span class="jm-caption">멈출 때까지 반복합니다</span></div><div class="cards wide" id="ring" data-jm-sound="off"></div></section>
+  <section aria-labelledby="h3"><div class="head"><h2 class="jm-subtitle" id="h3">알람</h2><span class="jm-caption">벨소리보다 큽니다. 소리 크기를 먼저 확인하세요</span></div><div class="cards wide" id="alarm" data-jm-sound="off"></div></section>
+  <p class="jm-caption" style="margin:0">JEOM 로고는 JEOM UI 디자인 시스템을 나타냅니다. 페이지를 복사해 쓸 때는 내 로고로 바꿔 주세요.</p>
+  <footer class="jm-caption">JEOM UI 3.0 · <a href="licenses.txt" style="color:inherit">오픈소스 라이선스</a></footer>
+</main>
+<script src="jeom.js"></script>
+<script src="jeom-hangul.js"></script>
+<script src="jeom-sound.js"></script>
+<script src="sound/score.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', { step, list } = JEOM_SOUND, S = Jeom.sound;
+  const path = (cls) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', cls); p.setAttribute('stroke-width', '.72'); return p; };
+  let now = null, raf = 0;
+
+  // 악보를 점 격자로. 가로는 시간, 세로는 음높이. 재생하면 지나간 점이 켜집니다
+  function board(s) {
+    const svg = document.createElementNS(NS, 'svg'), rows = [...new Set(s.ev.map((e) => e[1]))].sort((a, b) => b - a), C = s.cols, R = rows.length;
+    svg.setAttribute('viewBox', `0 0 ${C} ${R}`); svg.setAttribute('class', 'score'); svg.setAttribute('aria-hidden', 'true');
+    const P = ['off', 'ctl', 'on', 'sky'].map((k) => path('jm-dot-' + k)); svg.append(...P);
+    const cells = new Map(); for (const [t, n, k] of s.ev) { const c = Math.floor(t / s.unit), key = c + ',' + rows.indexOf(n); cells.set(key, Math.max(k, cells.get(key) || 0)); }
+    let last = '';
+    return { svg, draw(sec) {
+      const col = sec < 0 ? -1 : Math.floor(sec / step / s.unit), page = Math.max(0, Math.floor(col / C)), key = col + '';
+      if (key === last) return; last = key;
+      const d = ['', '', '', ''];
+      for (let x = 0; x < C; x++) for (let y = 0; y < R; y++) {
+        const k = cells.get(page * C + x + ',' + y), lit = page * C + x <= col;
+        d[!k ? 0 : k === 2 && (lit || col < 0) ? 3 : lit || col < 0 ? 2 : 1] += `M${x + .5} ${y + .5}h.001`;
+      }
+      P.forEach((p, i) => p.setAttribute('d', d[i]));
+    } };
+  }
+
+  // 한 번에 하나만. 다른 것을 누르면 앞 소리는 멈춥니다
+  function stop() { if (!now) return; const n = now; now = null; cancelAnimationFrame(raf); n.h && n.h.stop(); n.end(); }
+  function start(s, end, frame) {
+    stop(); const me = now = { end }, o = { force: true, onstop: () => { if (now === me) stop(); } }; me.h = s.loop ? S.loop(s.id, o) : S.play(s.id, o);
+    me.h.ready.then((ok) => { if (!ok && !me.heard) Jeom.toast('소리를 재생하지 못했습니다. sound 폴더가 있는지 확인하세요', { icon: 'alert', sound: false }); else me.heard = true; });
+    if (frame) (function f() { if (now !== me) return; frame(me.h.time); raf = requestAnimationFrame(f); })();
+  }
+  for (const s of list) {
+    if (s.kind === 'fx') {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'jm-card pad'; b.id = s.id;
+      b.innerHTML = `<jm-icon name="${s.icon}" pitch="5"></jm-icon><span><span class="jm-label">${s.name}</span><br><span class="jm-caption">${s.desc}</span></span><span class="jm-caption file">${s.id.replace('jeom_fx_', '')}</span>`;
+      b.onclick = () => { b.dataset.on = ''; start(s, () => delete b.dataset.on); }; $(s.group).append(b); continue;
+    }
+    const card = document.createElement('article'), bd = board(s); card.className = 'jm-card'; bd.draw(-1);
+    card.innerHTML = `<div class="head" style="flex-wrap:nowrap"><div><h3 class="jm-label" style="margin:0">${s.name}</h3><p class="jm-caption desc">${s.desc}</p></div><button type="button" class="jm-btn jm-btn--icon play" id="${s.id}" aria-label="${s.name} 재생"><jm-icon name="play" pitch="2.4"></jm-icon></button></div><div class="jm-card__foot"><span class="jm-caption file">${s.id.replace('jeom_', '')}</span><span class="jm-caption">${s.sec.toFixed(1)}초</span></div>`;
+    card.insertBefore(bd.svg, card.lastElementChild);
+    const btn = card.querySelector('button'), mark = (on) => { btn.setAttribute('aria-label', s.name + (on ? ' 멈춤' : ' 재생')); btn.firstElementChild.setAttribute('name', on ? 'pause' : 'play'); };
+    btn.onclick = () => { if (now && now.id === s.id) return stop(); start(s, () => { mark(false); bd.draw(-1); }, bd.draw); now.id = s.id; mark(true); };
+    $(s.kind).append(card);
+  }
+
+  // 소리 설정
+  const tg = $('toggle'); tg.checked = S.enabled; tg.addEventListener('change', () => { S.enabled = tg.checked; });
+  document.addEventListener('jm-sound', (e) => { if (tg.checked !== e.detail.enabled) tg.checked = e.detail.enabled; });
+  $('vol').addEventListener('input', (e) => { S.volume = e.target.value / 100; }); $('vol').addEventListener('change', () => S.play('tap', { force: true }));
+  // 컴포넌트가 스스로 내는 소리 말고, 결과에 따라 직접 내는 소리
+  $('kp').addEventListener('complete', (e) => { S.play(e.detail.value === '1234' ? 'unlock' : 'error'); e.target.clear(); });
+  $('pt').addEventListener('pattern', (e) => { if (e.detail.path.join() === '0,1,2,5,8') { S.play('unlock'); setTimeout(() => e.target.clear(), 500); } else e.target.fail(); });
+  ['sl', 'hd'].forEach((i) => $(i).addEventListener('confirm', (e) => setTimeout(() => e.target.reset(), 900)));
+  $('ok').onclick = () => Jeom.toast('저장했어요', { icon: 'check' });
+  $('del').onclick = async () => { if (await Jeom.confirm({ icon: 'trash', title: '지울까요?', message: '되돌릴 수 없는 일을 묻기 전에 주의 소리가 납니다.', action: '지우기' })) Jeom.toast('지웠어요', { icon: 'check' }); };
+  $('tr').onclick = () => Jeom.transition(() => {}, { style: 'wipe' });
+  $('chk').onclick = () => { const f = $('tf'); f.removeAttribute('error'); if (!f.value.trim()) f.error = '이름을 적어 주세요'; else S.play('success'); };
+  let mic = 0; $('mic').onclick = (e) => { const v = $('vc'), on = v.state !== 'listening'; v.state = on ? 'listening' : 'idle'; e.target.textContent = on ? '듣기 끝' : '듣기 시작'; clearInterval(mic); if (on) mic = setInterval(() => v.push(Math.random()), 110); };
+  $('theme').addEventListener('change', (e) => { document.documentElement.dataset.theme = e.detail.value; });
+}
+</script>
+</body>
+</html>

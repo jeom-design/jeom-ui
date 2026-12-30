@@ -54,14 +54,10 @@ class DotSwitch @JvmOverloads constructor(
 
     override fun performClick(): Boolean {
         toggle()
+        cue(if (on) DotSound.Fx.ON else DotSound.Fx.OFF)
         onCheckedChange?.invoke(on)
         super.performClick()
         return true
-    }
-
-    override fun setEnabled(enabled: Boolean) {
-        super.setEnabled(enabled)
-        alpha = if (enabled) 1f else 0.4f
     }
 
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
@@ -115,10 +111,17 @@ class DotSlider @JvmOverloads constructor(
 
     private fun render() = show(DotCore.slider(if (max > min) (value - min) / (max - min) else 0f, cols))
 
+    /** 끝에 닿은 소리는 다시 잡을 때까지 한 번만 */
+    private var atEnd = false
+
     private fun update(next: Float, fromUser: Boolean) {
+        val past = (current <= min && next < min) || (current >= max && next > max)
+        if (fromUser && past && !atEnd) cue(DotSound.Fx.LIMIT)
+        atEnd = past
         val snapped = (min + ((next - min) / step).roundToInt() * step).coerceIn(min, max)
         if (snapped == current) return
         current = snapped
+        if (fromUser) cue(DotSound.Fx.TICK)
         render()
         onValueChange?.invoke(value, fromUser)
     }
@@ -127,26 +130,21 @@ class DotSlider @JvmOverloads constructor(
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (!isEnabled) return false
         when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> parent?.requestDisallowInterceptTouchEvent(true)
+            MotionEvent.ACTION_DOWN -> { parent?.requestDisallowInterceptTouchEvent(true); atEnd = false }
             MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP -> Unit
             else -> return super.onTouchEvent(event)
         }
         val length = shapeWidth * drawPitch
-        if (length > 0f) update(min + ((event.x - originX) / length).coerceIn(0f, 1f) * (max - min), true)
+        if (length > 0f) update(min + (event.x - originX) / length * (max - min), true)
         return true
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (isEnabled) when (keyCode) {
-            KeyEvent.KEYCODE_DPAD_RIGHT -> { update(value + step, true); return true }
-            KeyEvent.KEYCODE_DPAD_LEFT -> { update(value - step, true); return true }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> { if (event.repeatCount == 0) atEnd = false; update(value + step, true); return true }
+            KeyEvent.KEYCODE_DPAD_LEFT -> { if (event.repeatCount == 0) atEnd = false; update(value - step, true); return true }
         }
         return super.onKeyDown(keyCode, event)
-    }
-
-    override fun setEnabled(enabled: Boolean) {
-        super.setEnabled(enabled)
-        alpha = if (enabled) 1f else 0.4f
     }
 
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {

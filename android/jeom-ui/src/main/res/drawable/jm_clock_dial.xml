@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="150dp"
+    android:viewportWidth="31"
+    android:viewportHeight="31">
+    <path android:fillColor="@color/jm_widget_accent" android:pathData="M15.140,0.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M16.708,0.582a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M18.259,0.828a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M19.775,1.234a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M21.241,1.797a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M22.640,2.510a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M23.957,3.365a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M25.177,4.353a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M26.287,5.463a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M27.275,6.683a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M28.130,8.000a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M28.843,9.399a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M29.406,10.865a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M29.812,12.381a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M30.058,13.932a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M30.140,15.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M30.058,17.068a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M29.812,18.619a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M29.406,20.135a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M28.843,21.601a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M28.130,23.000a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M27.275,24.317a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M26.287,25.537a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M25.177,26.647a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M23.957,27.635a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M22.640,28.490a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M21.241,29.203a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M19.775,29.766a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M18.259,30.172a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M16.708,30.418a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M15.140,30.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M13.572,30.418a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M12.021,30.172a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M10.505,29.766a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M9.039,29.203a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M7.640,28.490a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M6.323,27.635a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M5.103,26.647a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M3.993,25.537a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M3.005,24.317a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M2.150,23.000a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M1.437,21.601a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M0.874,20.135a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M0.468,18.619a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M0.222,17.068a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M0.140,15.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M0.222,13.932a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M0.468,12.381a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M0.874,10.865a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M1.437,9.399a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M2.150,8.000a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M3.005,6.683a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M3.993,5.463a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M5.103,4.353a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M6.323,3.365a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_control" android:pathData="M7.640,2.510a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M9.039,1.797a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M10.505,1.234a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M12.021,0.828a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_off" android:pathData="M13.572,0.582a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+</vector>

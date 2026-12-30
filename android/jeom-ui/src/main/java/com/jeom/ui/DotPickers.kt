@@ -33,7 +33,7 @@ internal fun roundButton(context: Context, icon: String, label: Int, onClick: ()
     setBackgroundResource(R.drawable.jm_btn_soft)
     setImageDrawable(DotIconDrawable(context, icon))
     contentDescription = context.getString(label)
-    setOnClickListener { onClick() }
+    setOnClickListener { cue(DotSound.Fx.TAP); onClick() }
 }
 
 /** 손잡이가 두 개인 범위 슬라이더 */
@@ -97,6 +97,7 @@ class DotRangeSlider @JvmOverloads constructor(
             low = v
         }
         render()
+        cue(DotSound.Fx.TICK)
         onRangeChange?.invoke(low, high)
         return true
     }
@@ -128,11 +129,6 @@ class DotRangeSlider @JvmOverloads constructor(
             KeyEvent.KEYCODE_SPACE -> { holdHigh = !holdHigh; return true }
         }
         return super.onKeyDown(keyCode, event)
-    }
-
-    override fun setEnabled(enabled: Boolean) {
-        super.setEnabled(enabled)
-        alpha = if (enabled) 1f else 0.4f
     }
 
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
@@ -279,6 +275,7 @@ class DotCalendarView @JvmOverloads constructor(
         background = DayDrawable(context, picked, day == today)
         setOnClickListener {
             if (day != date) {
+                cue(DotSound.Fx.SELECT)
                 date = day
                 onDateChange?.invoke(day)
             }
@@ -373,6 +370,7 @@ class DotTimePicker @JvmOverloads constructor(
             else -> minute
         }
         setTime(Math.floorMod(hour + hours, 24), Math.floorMod(m, 60))
+        cue(DotSound.Fx.TICK)
         onTimeChange?.invoke(hour, minute)
     }
 

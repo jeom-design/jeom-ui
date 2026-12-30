@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/jm_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/jm_widget_bg"
+    android:orientation="vertical" android:padding="16dp">
+
+    <TextView android:id="@+id/jm_widget_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/jm_widget_text" android:textSize="15sp" />
+
+    <TextView android:id="@+id/jm_widget_foot" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/jm_widget_text_2" android:textSize="13sp" />
+
+    <ImageView android:id="@+id/jm_widget_sub" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="8dp" android:layout_weight="1" android:importantForAccessibility="no" android:scaleType="fitCenter" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="horizontal">
+
+        <ImageView android:id="@+id/jm_widget_prev" android:layout_width="48dp" android:layout_height="48dp" android:scaleType="center" />
+
+        <ImageView android:id="@+id/jm_widget_toggle" android:layout_width="48dp" android:layout_height="48dp" android:scaleType="center" />
+
+        <ImageView android:id="@+id/jm_widget_next" android:layout_width="48dp" android:layout_height="48dp" android:scaleType="center" />
+    </LinearLayout>
+</LinearLayout>

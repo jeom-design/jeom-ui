@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="묶음 버튼과 칩" />
+
+        <com.jeom.ui.DotSegmented android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:jmItems="하루,한 주,한 달" app:jmSelected="1" />
+
+        <com.jeom.ui.DotChipGroup android:id="@+id/chips" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:jmItems="전체,거실,침실,부엌,현관,서재" app:jmMultiple="true" app:jmSelected="1" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="검색과 입력 칸" />
+
+        <com.jeom.ui.DotSearchBar android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="기기나 장소 찾기" />
+
+        <com.jeom.ui.DotTextField android:id="@+id/field" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="이름" android:hint="예: 거실" app:jmCount="12" app:jmDescription="집에서 부르는 이름을 적어 주세요" />
+
+        <com.jeom.ui.DotButton style="@style/Jeom.Button" android:id="@+id/field_check" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="확인" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="다이얼" />
+
+        <com.jeom.ui.DotDial android:id="@+id/dial" android:layout_width="230dp" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_gravity="center_horizontal" android:contentDescription="희망 온도" app:jmMin="16" app:jmMax="30" app:jmStep="0.5" app:jmValue="24" />
+
+        <com.jeom.ui.DotTextView android:id="@+id/dial_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_gravity="center_horizontal" android:text="24°" app:jmPitch="6dp" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="휠" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal" android:gravity="center">
+            <com.jeom.ui.DotWheelPicker android:id="@+id/wheel_hour" android:layout_width="104dp" android:layout_height="wrap_content" android:contentDescription="시" app:jmItems="05,06,07,08,09,10,11,12" app:jmSelected="2" />
+
+            <com.jeom.ui.DotWheelPicker android:id="@+id/wheel_minute" android:layout_width="104dp" android:layout_height="wrap_content" android:contentDescription="분" android:layout_marginStart="20dp" app:jmItems="00,10,20,30,40,50" app:jmSelected="3" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="밀어서 확인" />
+
+        <com.jeom.ui.DotSlideButton android:id="@+id/slide" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:contentDescription="밀어서 결제" />
+
+        <TextView style="@style/Jeom.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="끝까지 밀어야 확인됩니다. 중간에 놓으면 돌아옵니다." />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="길게 누르기" />
+
+        <com.jeom.ui.DotHoldButton android:id="@+id/hold" android:layout_width="150dp" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_gravity="center_horizontal" android:contentDescription="길게 눌러 지우기" app:jmIcon="trash" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="패턴 잠금" />
+
+        <com.jeom.ui.DotPatternLock android:id="@+id/pattern" android:layout_width="240dp" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_gravity="center_horizontal" />
+
+        <TextView style="@style/Jeom.Caption" android:id="@+id/pattern_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="점을 네 개 이상 이어 주세요" android:layout_gravity="center_horizontal" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="키패드" />
+
+        <com.jeom.ui.DotKeypad android:id="@+id/keypad" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" app:jmCount="4" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="조이스틱" />
+
+        <com.jeom.ui.DotJoystick android:id="@+id/joystick" android:layout_width="200dp" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_gravity="center_horizontal" android:contentDescription="카메라 방향" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="이퀄라이저" />
+
+        <com.jeom.ui.DotEqualizer android:id="@+id/equalizer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:contentDescription="이퀄라이저" app:jmValues="0.6,0.3,-0.1,0.2,0.5" app:jmLabels="60Hz,230Hz,910Hz,3.6kHz,14kHz" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Jeom.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+        <TextView style="@style/Jeom.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="점 그리기" />
+
+        <com.jeom.ui.DotEditor android:id="@+id/editor" android:layout_width="230dp" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:layout_gravity="center_horizontal" android:contentDescription="아이콘 그리기" app:jmIcon="cat" />
+
+        <com.jeom.ui.DotButton style="@style/Jeom.Button.Line" android:id="@+id/editor_clear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="지우기" />
+    </LinearLayout>
+</LinearLayout>

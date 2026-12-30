@@ -8,6 +8,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.AttributeSet
+import android.view.MotionEvent
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import kotlin.math.ceil
@@ -50,7 +51,10 @@ abstract class DotView @JvmOverloads constructor(
         private set
     protected var originX = 0f
         private set
+    protected var originY = 0f
+        private set
     protected val shapeWidth get() = shape.w
+    protected val shapeHeight get() = shape.h
     protected open val dotRatio get() = DotCore.RATIO
 
     init {
@@ -80,8 +84,7 @@ abstract class DotView @JvmOverloads constructor(
      */
     protected fun animateDots(millis: Long, onFrame: (Float) -> Unit) {
         animator?.cancel()
-        val allowed = android.os.Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled()
-        if (!isAttachedToWindow || !isShown || !allowed) {
+        if (!isAttachedToWindow || !isShown || !motionOn()) {
             onFrame(1f)
             return
         }
@@ -92,6 +95,9 @@ abstract class DotView @JvmOverloads constructor(
             start()
         }
     }
+
+    /** 움직이던 것을 그 자리에서 멈춥니다. */
+    protected fun stopDots() { animator?.cancel() }
 
     override fun onDetachedFromWindow() {
         animator?.end()
@@ -124,16 +130,16 @@ abstract class DotView @JvmOverloads constructor(
         val p = drawPitch
         if (p <= 0f) return
         originX = paddingLeft + (width - paddingLeft - paddingRight - shape.w * p) / 2f
-        val originY = paddingTop + (height - paddingTop - paddingBottom - shape.h * p) / 2f
+        originY = paddingTop + (height - paddingTop - paddingBottom - shape.h * p) / 2f
         paint.strokeWidth = p * dotRatio
-        drawDots(canvas, shape.off, offColor, p, originY)
-        drawDots(canvas, shape.ctl, controlColor, p, originY)
-        drawDots(canvas, shape.dim, dimColor, p, originY)
-        drawDots(canvas, shape.on, onColor, p, originY)
-        drawDots(canvas, shape.sky, accentColor, p, originY)
+        drawDots(canvas, shape.off, offColor, p)
+        drawDots(canvas, shape.ctl, controlColor, p)
+        drawDots(canvas, shape.dim, dimColor, p)
+        drawDots(canvas, shape.on, onColor, p)
+        drawDots(canvas, shape.sky, accentColor, p)
     }
 
-    private fun drawDots(canvas: Canvas, dots: Dots, color: Int, p: Float, originY: Float) {
+    private fun drawDots(canvas: Canvas, dots: Dots, color: Int, p: Float) {
         if (dots.size == 0) return
         if (points.size < dots.size) points = FloatArray(dots.size)
         var i = 0
@@ -146,8 +152,17 @@ abstract class DotView @JvmOverloads constructor(
         canvas.drawPoints(points, 0, dots.size, paint)
     }
 
-    private companion object {
-        const val HANGUL_BYTES = 11172 * 10
+    /** 손가락 위치를 점 좌표로. 첫 점의 가운데가 0입니다. */
+    protected fun dotX(event: MotionEvent) = if (drawPitch > 0f) (event.x - originX) / drawPitch - 0.5f else 0f
+    protected fun dotY(event: MotionEvent) = if (drawPitch > 0f) (event.y - originY) / drawPitch - 0.5f else 0f
+
+    override fun setEnabled(enabled: Boolean) {
+        super.setEnabled(enabled)
+        alpha = if (enabled) 1f else 0.4f
+    }
+
+    internal companion object {
+        private const val HANGUL_BYTES = 11172 * 10
 
         fun loadHangul(context: Context) {
             if (DotCore.hangul != null) return
@@ -161,3 +176,45 @@ abstract class DotView @JvmOverloads constructor(
 /** "1, 2, 3" → FloatArray */
 internal fun parseValues(text: String?): FloatArray =
     text.orEmpty().split(',').mapNotNull { it.trim().toFloatOrNull() }.toFloatArray()
+
+/** 기기에서 애니메이션을 켜 두었는지. 동작 줄이기를 켜면 false */
+internal fun motionOn() = android.os.Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled()
+
+/** 일정한 간격으로 움직이는 뷰. 화면에 보일 때만 움직입니다. */
+abstract class DotLoopView @JvmOverloads constructor(
+    context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0,
+) : DotView(context, attrs, defStyleAttr) {
+    /** 한 번 움직이는 간격(ms) */
+    protected abstract val interval: Long
+
+    /** 시계처럼 동작 줄이기와 상관없이 바뀌어야 하면 true */
+    protected open val essential get() = false
+    var running = true
+        set(value) { field = value; restart() }
+    private val tick = object : Runnable {
+        override fun run() {
+            if (!canTick()) return
+            onTick()
+            postOnAnimationDelayed(this, interval)
+        }
+    }
+
+    protected abstract fun onTick()
+
+    private fun canTick() = running && isAttachedToWindow && isShown && (essential || motionOn())
+
+    protected fun restart() {
+        removeCallbacks(tick)
+        if (canTick()) postOnAnimation(tick)
+    }
+
+    override fun onVisibilityAggregated(isVisible: Boolean) {
+        super.onVisibilityAggregated(isVisible)
+        if (isVisible) restart() else removeCallbacks(tick)
+    }
+
+    override fun onDetachedFromWindow() {
+        removeCallbacks(tick)
+        super.onDetachedFromWindow()
+    }
+}

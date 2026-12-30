@@ -29,4 +29,81 @@
         <item>금</item>
         <item>토</item>
     </string-array>
+
+    <!-- 3.0 -->
+    <string name="jm_heading">%1$s, %2$d도</string>
+    <string name="jm_bpm">분당 %1$d회</string>
+    <string name="jm_year_days">%1$d년, 기록한 날 %2$d일</string>
+    <string name="jm_battery">배터리 %1$d퍼센트</string>
+    <string name="jm_battery_charging">배터리 %1$d퍼센트, 충전 중</string>
+    <string name="jm_clock">%1$d시 %2$d분</string>
+    <string name="jm_confirmed">%1$s, 확인됨</string>
+    <string name="jm_pattern">패턴 잠금. 점 네 개 이상을 이어 주세요</string>
+    <string name="jm_delete">지우기</string>
+    <string name="jm_next_band">다음 대역</string>
+    <string name="jm_remaining">%1$d분 %2$d초 남음</string>
+    <string name="jm_page">%1$d쪽 중 %2$d쪽</string>
+    <string name="jm_busy">%1$s, 처리하는 중</string>
+    <string name="jm_refresh">새로고침</string>
+    <string name="jm_new_badge">%1$s, 새 소식 있음</string>
+    <string name="jm_back">뒤로</string>
+    <string name="jm_prev">이전 곡</string>
+    <string name="jm_next">다음 곡</string>
+    <string name="jm_play">재생</string>
+    <string name="jm_pause">멈춤</string>
+    <string name="jm_widget_month">%1$d월, %2$s요일</string>
+    <string name="jm_widget_battery">배터리</string>
+    <string name="jm_widget_charging">충전 중</string>
+    <string name="jm_widget_on_battery">배터리 사용 중</string>
+    <string name="jm_widget_weather">날씨</string>
+    <string name="jm_widget_goal">목표 %1$d%2$s</string>
+    <string name="jm_widget_empty">앱을 열면 채워집니다</string>
+    <string name="jm_widget_no_music">재생 중인 곡 없음</string>
+    <string name="jm_widget_clock">시계</string>
+    <string name="jm_add">더하기</string>
+    <string name="jm_sleep">깊은 잠 %1$d퍼센트, 깬 시간 %2$d퍼센트</string>
+    <string name="jm_score">%1$d 대 %2$d</string>
+    <string name="jm_search">검색</string>
+    <string name="jm_clear">지우기</string>
+    <string name="jm_opened">%1$s, 펼쳐짐</string>
+    <string name="jm_closed">%1$s, 접힘</string>
+    <string name="jm_done">끝남</string>
+    <string name="jm_now">지금</string>
+    <string name="jm_later">앞으로</string>
+    <string name="jm_cancel">취소</string>
+    <string-array name="jm_winds">
+        <item>북쪽</item>
+        <item>북동쪽</item>
+        <item>동쪽</item>
+        <item>남동쪽</item>
+        <item>남쪽</item>
+        <item>남서쪽</item>
+        <item>서쪽</item>
+        <item>북서쪽</item>
+    </string-array>
+    <string-array name="jm_moons">
+        <item>그믐</item>
+        <item>초승달</item>
+        <item>상현달</item>
+        <item>차오르는 달</item>
+        <item>보름달</item>
+        <item>기우는 달</item>
+        <item>하현달</item>
+        <item>그믐달</item>
+    </string-array>
+    <string-array name="jm_voice">
+        <item>대기 중</item>
+        <item>듣는 중</item>
+        <item>생각하는 중</item>
+        <item>말하는 중</item>
+    </string-array>
+    <string-array name="jm_mood">
+        <item>차분한 얼굴</item>
+        <item>기쁜 얼굴</item>
+        <item>놀란 얼굴</item>
+        <item>슬픈 얼굴</item>
+        <item>졸린 얼굴</item>
+        <item>생각하는 얼굴</item>
+        <item>좋아하는 얼굴</item>
+    </string-array>
 </resources>

@@ -24,8 +24,6 @@ import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-private fun splitItems(text: String?) = text.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }
-
 private fun dotPaint() = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     style = Paint.Style.STROKE
     strokeCap = Paint.Cap.ROUND
@@ -73,6 +71,7 @@ class DotTabs @JvmOverloads constructor(
             tab.setOnClickListener {
                 if (selected != i) {
                     selected = i
+                    cue(DotSound.Fx.SELECT)
                     onSelect?.invoke(i)
                 }
             }
@@ -172,6 +171,8 @@ class DotMenu(private val context: Context) {
         row.setCompoundDrawablesRelativeWithIntrinsicBounds(DotIconDrawable(context, icon), null, null, null)
         row.isFocusable = true
         row.setOnClickListener {
+            picked = true
+            list.cue(DotSound.Fx.SELECT)
             popup.dismiss()
             onClick()
         }
@@ -179,7 +180,14 @@ class DotMenu(private val context: Context) {
         return this
     }
 
-    fun show(anchor: View) = popup.showAsDropDown(anchor, 0, context.dpi(8))
+    private var picked = false
+
+    fun show(anchor: View) {
+        picked = false
+        anchor.cue(DotSound.Fx.OPEN)
+        popup.setOnDismissListener { if (!picked) anchor.cue(DotSound.Fx.CLOSE) }
+        popup.showAsDropDown(anchor, 0, context.dpi(8))
+    }
 }
 
 /** 아래에서 올라오는 창. DotSheet(this).apply { setContentView(R.layout.내용) }.show() */
@@ -210,6 +218,16 @@ class DotSheet(context: Context) : Dialog(context, R.style.ThemeOverlay_Jeom_She
         root.addView(panel, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM))
         super.setContentView(root)
         window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+    }
+
+    override fun show() {
+        super.show()
+        panel.cue(DotSound.Fx.OPEN)
+    }
+
+    override fun dismiss() {
+        if (isShowing) panel.cue(DotSound.Fx.CLOSE)
+        super.dismiss()
     }
 }
 

@@ -16,6 +16,9 @@
     <attr name="jmIcon" format="string" />
     <attr name="jmRadius" format="integer" />
     <attr name="jmCount" format="integer" />
+    <attr name="jmSelected" format="integer" />
+    <attr name="jmIcons" format="string" />
+    <attr name="jmDescription" format="string" />
 
     <declare-styleable name="DotView">
         <attr name="jmPitch" />
@@ -126,7 +129,7 @@
     </declare-styleable>
     <declare-styleable name="DotTabs">
         <attr name="jmItems" />
-        <attr name="jmSelected" format="integer" />
+        <attr name="jmSelected" />
     </declare-styleable>
     <declare-styleable name="DotStepsView">
         <attr name="jmItems" />
@@ -139,5 +142,214 @@
         <attr name="jmRows" />
         <attr name="jmCompare" format="string" />
         <attr name="jmUnit" format="string" />
+    </declare-styleable>
+
+    <!-- 3.0 -->
+    <declare-styleable name="DotLiveView">
+        <attr name="jmValues" />
+        <attr name="jmRows" />
+        <attr name="jmCols" />
+        <attr name="jmMin" />
+        <attr name="jmMax" />
+    </declare-styleable>
+    <declare-styleable name="DotRadarView">
+        <attr name="jmValues" />
+        <attr name="jmLabels" />
+        <attr name="jmMax" />
+        <attr name="jmCols" />
+        <attr name="jmMarkIndex" />
+    </declare-styleable>
+    <declare-styleable name="DotSpeedView">
+        <attr name="jmValue" />
+        <attr name="jmMax" />
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotCompassView">
+        <attr name="jmValue" />
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotPulseView">
+        <attr name="jmRows" />
+        <attr name="jmCols" />
+        <attr name="jmBpm" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="DotYearView">
+        <attr name="jmValues" />
+    </declare-styleable>
+    <declare-styleable name="DotDonutView">
+        <attr name="jmValues" />
+        <attr name="jmLabels" />
+        <attr name="jmRadius" />
+        <attr name="jmMarkIndex" />
+    </declare-styleable>
+    <declare-styleable name="DotBatteryView">
+        <attr name="jmValue" />
+        <attr name="jmCharging" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="DotLevelView">
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotMoonView">
+        <attr name="jmValue" />
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotClockView">
+        <attr name="jmRadius" />
+        <attr name="jmSeconds" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="DotDial">
+        <attr name="jmValue" />
+        <attr name="jmMin" />
+        <attr name="jmMax" />
+        <attr name="jmStep" />
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotWheelPicker">
+        <attr name="jmItems" />
+        <attr name="jmSelected" />
+    </declare-styleable>
+    <declare-styleable name="DotSlideButton">
+        <attr name="jmCols" />
+    </declare-styleable>
+    <declare-styleable name="DotKeypad">
+        <attr name="jmCount" />
+    </declare-styleable>
+    <declare-styleable name="DotJoystick">
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotEqualizer">
+        <attr name="jmValues" />
+        <attr name="jmLabels" />
+        <attr name="jmRows" />
+    </declare-styleable>
+    <declare-styleable name="DotHoldButton">
+        <attr name="jmIcon" />
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotEditor">
+        <attr name="jmCols" />
+        <attr name="jmRows" />
+        <attr name="jmIcon" />
+    </declare-styleable>
+    <declare-styleable name="DotCountdownView">
+        <attr name="jmCount" />
+        <attr name="jmRadius" />
+    </declare-styleable>
+    <declare-styleable name="DotVoiceView">
+        <attr name="jmCols" />
+        <attr name="jmRows" />
+    </declare-styleable>
+    <declare-styleable name="DotPagerDots">
+        <attr name="jmCount" />
+    </declare-styleable>
+    <declare-styleable name="DotSkeletonView">
+        <attr name="jmCols" />
+        <attr name="jmRows" />
+    </declare-styleable>
+    <declare-styleable name="DotImageView">
+        <attr name="jmCols" />
+        <attr name="android:src" />
+    </declare-styleable>
+    <declare-styleable name="DotBottomBar">
+        <attr name="jmItems" />
+        <attr name="jmSelected" />
+        <attr name="jmIcons" />
+        <attr name="jmActionIcon" format="string" />
+        <attr name="jmStyle" format="enum">
+            <enum name="bar" value="0" />
+            <enum name="pill" value="1" />
+            <enum name="line" value="2" />
+            <enum name="center" value="3" />
+            <enum name="ring" value="4" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="DotNavRail">
+        <attr name="jmItems" />
+        <attr name="jmIcons" />
+        <attr name="jmSelected" />
+    </declare-styleable>
+    <declare-styleable name="DotStackView">
+        <attr name="jmValues" />
+        <attr name="jmLabels" />
+        <attr name="jmCols" />
+        <attr name="jmRows" />
+        <attr name="jmMarkIndex" />
+    </declare-styleable>
+    <declare-styleable name="DotDeltaView">
+        <attr name="jmValues" />
+        <attr name="jmLabels" />
+        <attr name="jmRows" />
+        <attr name="jmMarkIndex" />
+    </declare-styleable>
+    <declare-styleable name="DotSleepView">
+        <attr name="jmValues" />
+    </declare-styleable>
+    <declare-styleable name="DotSpanView">
+        <attr name="jmLows" format="string" />
+        <attr name="jmHighs" format="string" />
+        <attr name="jmCols" />
+        <attr name="jmMarkIndex" />
+    </declare-styleable>
+    <declare-styleable name="DotScoreView">
+        <attr name="jmHome" format="integer" />
+        <attr name="jmAway" format="integer" />
+    </declare-styleable>
+    <declare-styleable name="DotFaceView">
+        <attr name="jmMood" format="enum">
+            <enum name="calm" value="0" />
+            <enum name="happy" value="1" />
+            <enum name="surprised" value="2" />
+            <enum name="sad" value="3" />
+            <enum name="sleepy" value="4" />
+            <enum name="thinking" value="5" />
+            <enum name="love" value="6" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="DotSegmented">
+        <attr name="jmItems" />
+        <attr name="jmSelected" />
+    </declare-styleable>
+    <declare-styleable name="DotChipGroup">
+        <attr name="jmItems" />
+        <attr name="jmSelected" />
+        <attr name="jmMultiple" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="DotSearchBar">
+        <attr name="android:hint" />
+    </declare-styleable>
+    <declare-styleable name="DotTextField">
+        <attr name="android:text" />
+        <attr name="android:hint" />
+        <attr name="jmCount" />
+        <attr name="jmDescription" />
+    </declare-styleable>
+    <declare-styleable name="DotListRow">
+        <attr name="jmIcon" />
+        <attr name="android:text" />
+        <attr name="jmDescription" />
+        <attr name="jmValueText" format="string" />
+        <attr name="jmTrailing" format="enum">
+            <enum name="none" value="0" />
+            <enum name="arrow" value="1" />
+            <enum name="toggle" value="2" />
+        </attr>
+        <attr name="android:checked" />
+    </declare-styleable>
+    <declare-styleable name="DotFold">
+        <attr name="android:text" />
+        <attr name="jmOpen" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="DotPlayerBar">
+        <attr name="android:text" />
+        <attr name="jmDescription" />
+        <attr name="jmValue" />
+    </declare-styleable>
+    <declare-styleable name="DotAppBar">
+        <attr name="android:text" />
+    </declare-styleable>
+    <declare-styleable name="DotEmptyView">
+        <attr name="jmIcon" />
+        <attr name="android:text" />
+        <attr name="jmDescription" />
     </declare-styleable>
 </resources>

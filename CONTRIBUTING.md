@@ -3,12 +3,12 @@
 기여해 주셔서 고맙습니다. 라이선스를 깨끗하게 지키기 위해 몇 가지만 확인해 주세요.
 
 1. 보내신 코드, 아이콘, 문서는 [MIT 라이선스](LICENSE)로 공개되는 데 동의하는 것으로 봅니다.
-2. 직접 만들었거나 공개할 권리가 있는 것만 보내 주세요. 다른 회사의 아이콘, 글꼴, 화면, 로고를 따라 그린 것은 받지 않습니다.
+2. 직접 만들었거나 공개할 권리가 있는 것만 보내 주세요. 다른 회사의 아이콘, 글꼴, 화면, 로고를 따라 그린 것과 효과음 사이트에서 받은 소리는 받지 않습니다.
 3. 외부 자료를 넣을 때는 출처, 저작권자, 라이선스를 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 적어 주세요.
 4. `jeom-hangul.js`와 `jeom_hangul.bin`은 OFL 1.1 파일입니다. 이 두 파일을 고치면 그 부분은 OFL 1.1로 공개됩니다.
-5. 새로 작성한 MIT 소스 파일 맨 위에는 `SPDX-License-Identifier: MIT`를 넣어 주세요.
+5. 새 소스 파일 맨 위에는 `SPDX-License-Identifier: MIT`를 넣어 주세요.
 
-아이콘은 `tools/icons.txt`에 9×9로 그리고 `python3 tools/build.py`를 실행하면 웹과 Android에 함께 들어갑니다.
+아이콘은 `tools/icons.txt`에 9×9로 그리고 `python3 tools/build.py`를 실행하면 웹과 Android에 함께 들어갑니다. 소리는 `sound/README.md`의 "고치기"를 보세요.
 
 ## 배포 전 확인
 

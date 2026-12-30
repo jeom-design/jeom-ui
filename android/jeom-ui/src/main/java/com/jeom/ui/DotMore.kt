@@ -105,7 +105,9 @@ class DotWaveView @JvmOverloads constructor(
 class DotPinView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0,
 ) : DotView(context, attrs, defStyleAttr) {
-    val length: Int
+    /** 자릿수 */
+    var length = 4
+        set(value) { field = value.coerceAtLeast(1); filled = min(filled, field) }
     var filled = 0
         set(value) { field = value.coerceIn(0, length); update() }
 
@@ -154,7 +156,7 @@ class DotRatingView @JvmOverloads constructor(
         if (readOnly || !isEnabled) return false
         val before = rating
         rating = next
-        if (rating != before) onRatingChange?.invoke(rating)
+        if (rating != before) { cue(if (rating > 0) DotSound.Fx.LIKE else DotSound.Fx.OFF); onRatingChange?.invoke(rating) }
         return true
     }
 
@@ -312,12 +314,23 @@ class DotCheckDrawable(context: Context, private val round: Boolean) : Drawable(
 @SuppressLint("AppCompatCustomView")
 class DotCheckBox @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : CheckBox(context, attrs) {
     init { useDots(this, false) }
+
+    override fun performClick(): Boolean {
+        val handled = super.performClick()
+        cue(if (isChecked) DotSound.Fx.ON else DotSound.Fx.OFF)
+        return handled
+    }
 }
 
 /** 도트 라디오 버튼. RadioGroup 안에서 그대로 씁니다. */
 @SuppressLint("AppCompatCustomView")
 class DotRadioButton @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : RadioButton(context, attrs) {
     init { useDots(this, true) }
+
+    override fun performClick(): Boolean {
+        if (!isChecked) cue(DotSound.Fx.SELECT)
+        return super.performClick()
+    }
 }
 
 private fun useDots(button: android.widget.CompoundButton, round: Boolean) {
@@ -380,7 +393,7 @@ class DotStepper @JvmOverloads constructor(
         setOnClickListener {
             val before = value
             value += step
-            if (value != before) onValueChange?.invoke(value)
+            if (value != before) { cue(DotSound.Fx.TICK); onValueChange?.invoke(value) }
         }
     }
 

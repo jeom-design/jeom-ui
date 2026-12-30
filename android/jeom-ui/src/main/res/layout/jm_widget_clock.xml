@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/jm_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/jm_widget_bg"
+    android:gravity="center" android:padding="12dp">
+
+    <AnalogClock android:layout_width="match_parent" android:layout_height="match_parent" android:dial="@drawable/jm_clock_dial" android:hand_hour="@drawable/jm_clock_hour" android:hand_minute="@drawable/jm_clock_minute" />
+</LinearLayout>

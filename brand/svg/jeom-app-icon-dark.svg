@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="8" y="8" width="496" height="496" rx="112" ry="112" fill="#161618" stroke="#2A2A2E" stroke-width="2"/>
+  <g transform="translate(98.000,98.000) scale(2.323529)">
+<title>JEOM symbol C (dark)</title><g transform="translate(18 18)"><circle cx="50" cy="7.854" r="7.854" fill="#7EC8F8"/><circle cx="71.073" cy="13.5" r="7.854" fill="#F5F5F5"/><circle cx="86.5" cy="28.927" r="7.854" fill="#F5F5F5"/><circle cx="92.146" cy="50" r="7.854" fill="#F5F5F5"/><circle cx="86.5" cy="71.073" r="7.854" fill="#F5F5F5"/><circle cx="71.073" cy="86.5" r="7.854" fill="#F5F5F5"/><circle cx="50" cy="92.146" r="7.854" fill="#F5F5F5"/><circle cx="28.927" cy="86.5" r="7.854" fill="#F5F5F5"/><circle cx="13.5" cy="71.073" r="7.854" fill="#F5F5F5"/><circle cx="7.854" cy="50" r="7.854" fill="#F5F5F5"/><circle cx="13.5" cy="28.927" r="7.854" fill="#F5F5F5"/><circle cx="28.927" cy="13.5" r="7.854" fill="#F5F5F5"/></g>
+  </g>
+</svg>

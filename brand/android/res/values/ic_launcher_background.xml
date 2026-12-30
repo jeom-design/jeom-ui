@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | JEOM UI 디자인 시스템의 로고입니다. 내 앱의 로고나 아이콘으로 쓰지 마세요. 규칙은 brand/README.md를 보세요. -->
+<resources>
+    <color name="ic_launcher_background">#161618</color>
+</resources>

@@ -17,4 +17,17 @@
     <color name="jm_accent_text">#0F6CAB</color>
     <color name="jm_on_accent">#0A0A0B</color>
     <bool name="jm_light_bars">true</bool>
+
+    <!-- 홈 화면 위젯: 테마와 상관없이 늘 어둡습니다 -->
+    <color name="jm_widget_bg">#0A0A0B</color>
+    <color name="jm_widget_text">#F5F5F5</color>
+    <color name="jm_widget_text_2">#A6A6AD</color>
+    <color name="jm_widget_off">#2A2A2E</color>
+    <color name="jm_widget_control">#6E6E75</color>
+    <color name="jm_widget_dim">#3F6A87</color>
+    <color name="jm_widget_on">#F5F5F5</color>
+    <color name="jm_widget_accent">#7EC8F8</color>
+    <!-- 알림: 밝은 배경과 어두운 배경에서 모두 3:1 이상 -->
+    <color name="jm_notification_dot">#2C94DC</color>
+    <color name="jm_notification_off">#5588888F</color>
 </resources>

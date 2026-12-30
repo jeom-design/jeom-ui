@@ -5,6 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JEOM UI 컴포넌트 모음</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="jeom.css">
 <style>
 .wrap { max-width: 1160px; margin: 0 auto; padding: 32px 20px 96px; display: flex; flex-direction: column; gap: 28px; }
@@ -19,6 +23,7 @@
 </head>
 <body class="jm">
 <main class="wrap">
+  <a href="index.html" aria-label="JEOM UI 첫 화면" style="align-self:flex-start;padding:10px 0"><svg class="logo" viewBox="39 37 422 106" height="24" role="img" aria-label="JEOM UI 로고" style="display:block;color:var(--jm-text)"><path transform="translate(31.916 140) scale(0.141 -0.141)" d="M301.64019775390625 -16Q226.67999267578125 -16 171.99990844726562 17.260040283203125Q117.31982421875 50.52008056640625 87.85980224609375 109.08013916015625Q58.3997802734375 167.64019775390625 57.3997802734375 243.20025634765625L179.9605712890625 249.84027099609375Q181.28057861328125 171.04034423828125 212.96047973632812 131.200439453125Q244.640380859375 91.36053466796875 301.64019775390625 91.36053466796875Q360.3599853515625 91.36053466796875 392.3798828125 132.12039184570312Q424.3997802734375 172.8802490234375 424.3997802734375 251.840087890625V710H545.6005859375V251.840087890625Q545.6005859375 169.88006591796875 515.2005310058594 109.58004760742188Q484.80047607421875 49.280029296875 430.3003845214844 16.6400146484375Q375.80029296875 -16 301.64019775390625 -16Z" fill="currentColor"></path><path transform="translate(129.521 140) scale(0.141 -0.141)" d="M82.3997802734375 0V710H554.0003662109375V602.6394653320312H203.6005859375V408.84027099609375H542.0003662109375V303.15972900390625H203.6005859375V107.36053466796875H562.0003662109375V0Z" fill="currentColor"></path><circle cx="280.544" cy="45.954" r="8.208" fill="var(--jm-accent)"></circle><circle cx="302.567" cy="51.855" r="8.208" fill="currentColor"></circle><circle cx="318.688" cy="67.977" r="8.208" fill="currentColor"></circle><circle cx="324.589" cy="90" r="8.208" fill="currentColor"></circle><circle cx="318.688" cy="112.023" r="8.208" fill="currentColor"></circle><circle cx="302.567" cy="128.145" r="8.208" fill="currentColor"></circle><circle cx="280.544" cy="134.046" r="8.208" fill="currentColor"></circle><circle cx="258.521" cy="128.145" r="8.208" fill="currentColor"></circle><circle cx="242.399" cy="112.023" r="8.208" fill="currentColor"></circle><circle cx="236.498" cy="90" r="8.208" fill="currentColor"></circle><circle cx="242.399" cy="67.977" r="8.208" fill="currentColor"></circle><circle cx="258.521" cy="51.855" r="8.208" fill="currentColor"></circle><path transform="translate(345.296 140) scale(0.141 -0.141)" d="M82.3997802734375 0V710H246.560791015625L448.92022705078125 146.80120849609375L650.5996704101562 710H814.7606811523438V0H693.5598754882812V501.9989013671875L509.76031494140625 0.96002197265625H387.08013916015625L203.6005859375 501.9989013671875V0Z" fill="currentColor"></path></svg></a>
   <header class="top"><h1 class="jm-title">컴포넌트 모음</h1>
     <div class="jm-seg" id="theme" role="radiogroup" aria-label="테마"><button type="button" role="radio" value="dark" aria-checked="true">어둡게</button><button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button></div></header>
 
@@ -104,7 +109,8 @@
     <section class="jm-card"><h2 class="jm-subtitle">빈 화면</h2><div class="jm-empty"><jm-icon name="folder" pitch="6"></jm-icon><div class="jm-label">아직 기록이 없어요</div><button class="jm-btn jm-btn--accent" type="button"><jm-icon name="plus" pitch="2"></jm-icon>기록 추가</button></div></section>
   </div>
   <section class="jm-card wide"><h2 class="jm-subtitle">전광판</h2><jm-marquee value="다음 역은 서울역" cols="120" pitch="9"></jm-marquee></section>
-  <footer class="jm-caption">JEOM UI 2.0 · <a href="licenses.txt" style="color:inherit">오픈소스 라이선스</a></footer>
+  <p class="jm-caption" style="margin:0">JEOM 로고는 JEOM UI 디자인 시스템을 나타냅니다. 페이지를 복사해 쓸 때는 내 로고로 바꿔 주세요.</p>
+  <footer class="jm-caption">JEOM UI 3.0 · <a href="licenses.txt" style="color:inherit">오픈소스 라이선스</a></footer>
 </main>
 
 <dialog class="jm-dialog" id="dlg" aria-labelledby="dlgt"><jm-icon name="trash" pitch="3.4"></jm-icon><h2 class="jm-subtitle" id="dlgt" style="margin-top:18px">기록을 지울까요?</h2><p class="jm-caption" style="margin:8px 0 0">지운 기록은 되돌릴 수 없어요.</p><div class="jm-dialog__foot"><button class="jm-btn jm-btn--line" type="button" data-jm-close>취소</button><button class="jm-btn" type="button" data-jm-close>지우기</button></div></dialog>

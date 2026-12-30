@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEOM UI 3.0 새 요소</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="jeom.css">
+<style>
+.wrap { max-width: 1240px; margin: 0 auto; padding: 32px 20px 96px; display: flex; flex-direction: column; gap: 28px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 20px; } .grid > * { min-width: 0; } .full { grid-column: 1 / -1; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 24px; }
+.two { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; justify-items: center; }
+.phone { flex: 1; min-height: 210px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--jm-control); border-top: 0; border-radius: 0 0 32px 32px; background: var(--jm-bg); overflow: hidden; } .phone jm-tabbar[variant=pill] { margin: 0 14px 14px; }
+.faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 28px 12px; text-align: center; } .faces .jm-caption { margin-top: 10px; }
+.widgets { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 16px; } .widgets .jm-tile { align-self: start; }
+@media (min-width: 700px) { .widgets { grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); } }
+</style>
+</head>
+<body class="jm">
+<main class="wrap">
+  <a href="index.html" aria-label="JEOM UI 첫 화면" style="align-self:flex-start;padding:10px 0"><svg class="logo" viewBox="39 37 422 106" height="24" role="img" aria-label="JEOM UI 로고" style="display:block;color:var(--jm-text)"><path transform="translate(31.916 140) scale(0.141 -0.141)" d="M301.64019775390625 -16Q226.67999267578125 -16 171.99990844726562 17.260040283203125Q117.31982421875 50.52008056640625 87.85980224609375 109.08013916015625Q58.3997802734375 167.64019775390625 57.3997802734375 243.20025634765625L179.9605712890625 249.84027099609375Q181.28057861328125 171.04034423828125 212.96047973632812 131.200439453125Q244.640380859375 91.36053466796875 301.64019775390625 91.36053466796875Q360.3599853515625 91.36053466796875 392.3798828125 132.12039184570312Q424.3997802734375 172.8802490234375 424.3997802734375 251.840087890625V710H545.6005859375V251.840087890625Q545.6005859375 169.88006591796875 515.2005310058594 109.58004760742188Q484.80047607421875 49.280029296875 430.3003845214844 16.6400146484375Q375.80029296875 -16 301.64019775390625 -16Z" fill="currentColor"></path><path transform="translate(129.521 140) scale(0.141 -0.141)" d="M82.3997802734375 0V710H554.0003662109375V602.6394653320312H203.6005859375V408.84027099609375H542.0003662109375V303.15972900390625H203.6005859375V107.36053466796875H562.0003662109375V0Z" fill="currentColor"></path><circle cx="280.544" cy="45.954" r="8.208" fill="var(--jm-accent)"></circle><circle cx="302.567" cy="51.855" r="8.208" fill="currentColor"></circle><circle cx="318.688" cy="67.977" r="8.208" fill="currentColor"></circle><circle cx="324.589" cy="90" r="8.208" fill="currentColor"></circle><circle cx="318.688" cy="112.023" r="8.208" fill="currentColor"></circle><circle cx="302.567" cy="128.145" r="8.208" fill="currentColor"></circle><circle cx="280.544" cy="134.046" r="8.208" fill="currentColor"></circle><circle cx="258.521" cy="128.145" r="8.208" fill="currentColor"></circle><circle cx="242.399" cy="112.023" r="8.208" fill="currentColor"></circle><circle cx="236.498" cy="90" r="8.208" fill="currentColor"></circle><circle cx="242.399" cy="67.977" r="8.208" fill="currentColor"></circle><circle cx="258.521" cy="51.855" r="8.208" fill="currentColor"></circle><path transform="translate(345.296 140) scale(0.141 -0.141)" d="M82.3997802734375 0V710H246.560791015625L448.92022705078125 146.80120849609375L650.5996704101562 710H814.7606811523438V0H693.5598754882812V501.9989013671875L509.76031494140625 0.96002197265625H387.08013916015625L203.6005859375 501.9989013671875V0Z" fill="currentColor"></path></svg></a>
+  <header class="top"><h1 class="jm-title">3.0 새 요소</h1>
+    <div class="jm-seg" id="theme" role="radiogroup" aria-label="테마"><button type="button" role="radio" value="dark" aria-checked="true">어둡게</button><button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button></div></header>
+  <h2 class="jm-title" style="font-size:22px;margin-top:20px">하단 바</h2>
+  <div class="grid">
+    <section class="jm-card"><h2 class="jm-subtitle">기본</h2>
+      <div class="phone"><jm-tabbar variant="bar" items="홈,검색,알림,저장,나" icons="home,search,bell,bookmark,user" badge="2"></jm-tabbar></div>
+      <div class="jm-caption">고른 칸의 아이콘이 하늘색입니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">떠 있는 알약</h2>
+      <div class="phone"><jm-tabbar variant="pill" items="홈,검색,알림,저장,나" icons="home,search,bell,bookmark,user" badge="2"></jm-tabbar></div>
+      <div class="jm-caption">고른 칸만 이름이 펼쳐집니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">점줄</h2>
+      <div class="phone"><jm-tabbar variant="line" items="홈,검색,알림,저장,나" icons="home,search,bell,bookmark,user" badge="2" selected="1"></jm-tabbar></div>
+      <div class="jm-caption">하늘색 점이 고른 칸으로 옮겨 갑니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">가운데 버튼</h2>
+      <div class="phone"><jm-tabbar variant="center" items="홈,검색,저장,나" icons="home,search,bookmark,user" badge="" id="center" action="plus" action-label="새로 만들기"></jm-tabbar></div>
+      <div class="jm-caption">자주 하는 일 하나를 가운데에 둡니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">점 고리</h2>
+      <div class="phone"><jm-tabbar variant="ring" items="홈,검색,알림,저장,나" icons="home,search,bell,bookmark,user" badge="2" selected="3"></jm-tabbar></div>
+      <div class="jm-caption">고른 아이콘 둘레에 점이 차례로 켜집니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">옆에 세우는 바</h2>
+      <div class="phone" style="flex-direction:row;justify-content:flex-start;min-height:330px"><jm-tabbar variant="rail" items="홈,검색,저장,나" icons="home,search,bookmark,user"></jm-tabbar></div>
+      <div class="jm-caption">태블릿과 넓은 화면에서 씁니다.</div>
+    </section>
+  </div>
+  <h2 class="jm-title" style="font-size:22px;margin-top:20px">손으로 조작하는 입력</h2>
+  <div class="grid">
+    <section class="jm-card"><h2 class="jm-subtitle">다이얼</h2>
+      <div class="mid"><jm-dial id="dial" value="24" min="16" max="30" step="0.5" pitch="8.6" aria-label="희망 온도"></jm-dial></div><div class="mid"><jm-text id="dt" value="24°" pitch="6"></jm-text></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">휠</h2>
+      <div class="mid"><jm-wheel value="07" items="05,06,07,08,09,10,11,12" pitch="6.4" aria-label="시"></jm-wheel><jm-wheel value="30" items="00,10,20,30,40,50" pitch="6.4" aria-label="분"></jm-wheel></div><div class="mid"><jm-wheel value="침실" items="거실,침실,부엌,현관" pitch="6.4" aria-label="방"></jm-wheel></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">밀어서 확인과 길게 누르기</h2>
+      <jm-slide id="slide" pitch="7.2" aria-label="밀어서 결제"></jm-slide><div class="mid"><jm-hold id="hold" icon="trash" pitch="7" aria-label="길게 눌러 지우기"></jm-hold></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">패턴 잠금</h2>
+      <div class="mid"><jm-pattern id="pattern" pitch="11"></jm-pattern></div><div class="jm-caption" id="pt" style="text-align:center" role="status">점을 네 개 이상 이어 주세요</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">키패드</h2>
+      <div class="mid"><jm-keypad id="keypad" length="4"></jm-keypad></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">조이스틱</h2>
+      <div class="mid"><jm-joystick id="joy" pitch="9" aria-label="카메라 방향"></jm-joystick></div><div class="mid"><jm-text id="jt" value="0 0" pitch="4" still aria-hidden="true"></jm-text></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">이퀄라이저</h2>
+      <div class="mid"><jm-eq values="0.6,0.3,-0.1,0.2,0.5" labels="60Hz,230Hz,910Hz,3.6kHz,14kHz" pitch="11" aria-label="이퀄라이저"></jm-eq></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">점 그리기</h2>
+      <div class="mid"><jm-editor id="editor" icon="cat" pitch="26" aria-label="아이콘 그리기"></jm-editor></div><div class="line"><button class="jm-btn jm-btn--line" type="button" id="clr">지우기</button><button class="jm-btn jm-btn--line" type="button" id="cp">글자로 복사</button></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">칩, 검색, 입력</h2>
+      <jm-chips items="거실,침실,부엌,현관,서재" value="거실,부엌" multiple aria-label="방"></jm-chips><jm-searchbar id="sb" placeholder="기기나 장소 찾기"></jm-searchbar><jm-textfield id="tf" label="이름" placeholder="예: 거실" help="집에서 부르는 이름을 적어 주세요" maxlength="12"></jm-textfield><div class="line"><button class="jm-btn" type="button" id="chk">확인</button></div>
+    </section>
+  </div>
+  <h2 class="jm-title" style="font-size:22px;margin-top:20px">그래프와 계기판</h2>
+  <div class="grid">
+    <section class="jm-card"><h2 class="jm-subtitle">실시간</h2>
+      <jm-live id="live" cols="48" pitch="8" aria-label="소리 크기"></jm-live>
+      <div class="jm-caption">push(값)을 부르면 흐릅니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">속도계</h2>
+      <div class="mid"><jm-speed id="speed" value="72" max="180" pitch="8"></jm-speed></div><jm-slider id="sp" value="72" max="180" cols="30" pitch="9" aria-label="속도"></jm-slider>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">심박</h2>
+      <jm-pulse bpm="72" pitch="7.4"></jm-pulse>
+      <div class="jm-caption">그림일 뿐 실제 측정이 아닙니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">균형과 비율</h2>
+      <div class="two"><jm-radar values="90,60,75,45,80,55" labels="힘,속도,기술,지구력,집중,회복" mark="0" pitch="5.4" aria-label="능력치"></jm-radar><jm-donut values="45,28,17,10" labels="앱,사진,영상,기타" mark="1" pitch="6" aria-label="저장 공간"></jm-donut></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">나침반과 수평계</h2>
+      <div class="two"><jm-compass id="compass" value="318" pitch="6"></jm-compass><jm-level id="level" value="0.3,-0.2" pitch="7"></jm-level></div>
+      <div class="jm-caption">수평계 위에서 마우스를 움직여 보세요.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">시계와 달</h2>
+      <div class="two"><jm-clock pitch="5"></jm-clock><jm-moon pitch="7.6"></jm-moon></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">한 줄 비율</h2>
+      <jm-stack values="42,25,18,15" labels="앱,사진,영상,기타" mark="1" pitch="9.4" aria-label="저장 공간"></jm-stack>
+      <div class="jm-caption">앱 42%, 사진 25%, 영상 18%, 기타 15%</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">늘고 줄고</h2>
+      <div class="mid"><jm-delta values="3,-2,5,1,-4,2,6" labels="월,화,수,목,금,토,일" mark="6" pitch="13" aria-label="이번 주 저축"></jm-delta></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">잠</h2>
+      <jm-sleep values="0,0,2,2,2,3,3,3,3,3,2,2,1,1,2,2,3,3,3,2,2,2,1,1,1,2,2,0,2,2,3,3,2,2,1,1,1,1,2,2,1,1,1,0" pitch="8.4"></jm-sleep>
+      <div class="jm-caption">위부터 깸, 렘, 얕은 잠, 깊은 잠</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">요일별 기온</h2>
+      <jm-span lows="-3,-1,0,2,1" highs="4,6,5,9,7" labels="토,일,월,화,수" mark="0" pitch="10" aria-label="최저와 최고 기온"></jm-span>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">점수판</h2>
+      <div class="mid"><jm-score id="score" home="2" away="1" pitch="10"></jm-score></div><div class="line" style="justify-content:center"><button class="jm-btn jm-btn--line" type="button" id="goal">한 점 더</button></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">배터리</h2>
+      <div class="mid"><jm-battery value="35" charging pitch="8"></jm-battery></div>
+    </section>
+    <section class="jm-card full"><h2 class="jm-subtitle">한 해 기록</h2>
+      <jm-year id="year" pitch="19"></jm-year>
+      <div class="jm-caption">한 열이 한 주입니다. 보기용 값입니다.</div>
+    </section>
+    <section class="jm-card full"><h2 class="jm-subtitle">표정</h2>
+      <div class="faces" id="faces"></div>
+    </section>
+  </div>
+  <h2 class="jm-title" style="font-size:22px;margin-top:20px">움직임과 화면 부품</h2>
+  <div class="grid">
+    <section class="jm-card"><h2 class="jm-subtitle">화면 전환</h2>
+      <div class="line"><button class="jm-btn jm-btn--line" type="button" data-tr="wipe">쓸기</button><button class="jm-btn jm-btn--line" type="button" data-tr="circle">퍼지기</button><button class="jm-btn jm-btn--line" type="button" data-tr="scatter">흩어지기</button></div>
+      <div class="jm-caption">점으로 덮은 사이에 테마가 바뀝니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">남은 시간</h2>
+      <div class="mid"><jm-countdown id="cd" seconds="90" pitch="7.4"></jm-countdown></div><div class="line" style="justify-content:center"><button class="jm-btn" type="button" id="cds">시작</button></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">음성</h2>
+      <jm-voice id="voice" cols="27" pitch="6.6"></jm-voice><div class="line"><button class="jm-btn jm-btn--line" type="button" id="vn">다음 상태</button><span class="jm-caption" id="vt">대기 중</span></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">사진을 점으로</h2>
+      <jm-image id="photo" alt="언덕 위의 달" cols="64"></jm-image><label class="jm-btn jm-btn--line" style="align-self:flex-start"><input type="file" accept="image/*" id="pf" class="jm-hidden">내 사진으로</label>
+      <div class="jm-caption">사진은 이 브라우저 안에서만 처리합니다.</div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">안내와 확인 창</h2>
+      <div class="line"><button class="jm-btn" type="button" id="sn">안내</button><button class="jm-btn jm-btn--line" type="button" id="cf">확인 창</button></div><jm-player id="player" label="새벽 산책" artist="예시 음악가" value="0.4" playing></jm-player>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">목록 줄</h2>
+      <div><jm-item icon="wifi" label="와이파이" value="우리집" arrow></jm-item><jm-item icon="bell" label="알림" help="소리와 진동" switch checked></jm-item><jm-item icon="moon-star" label="어두운 화면" switch></jm-item></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">시간 순서</h2>
+      <ol class="jm-timeline"><li class="done"><time>오전 9:20</time>주문 확인</li><li class="done"><time>오후 1:05</time>보냄<small>예시 택배</small></li><li aria-current="step"><time>오후 3:40</time>배송 중<small>동네 물류 센터</small></li><li><time>저녁 예정</time>도착</li></ol>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">쪽과 자리 표시</h2>
+      <jm-skeleton pitch="8.6"></jm-skeleton><div class="mid"><jm-pager id="pager" count="5" value="2" pitch="8"></jm-pager></div>
+    </section>
+    <section class="jm-card"><h2 class="jm-subtitle">당겨서 새로고침</h2>
+      <jm-refresh id="rf" style="height:220px;border:1px solid var(--jm-line);border-radius:18px"><div style="padding:16px" id="rl"></div></jm-refresh><div class="line"><button class="jm-btn jm-btn--line" type="button" id="rb">새로고침</button></div>
+      <div class="jm-caption">터치 화면에서 목록을 아래로 당겨 보세요.</div>
+    </section>
+  </div>
+  <h2 class="jm-title" style="font-size:22px;margin-top:20px">위젯 카드와 타일</h2>
+  <p class="jm-caption" style="margin:-16px 0 0">웹은 휴대폰 홈 화면에 위젯을 놓을 수 없습니다. 같은 모양을 페이지 안의 카드로 씁니다.</p>
+  <div class="widgets">
+    <div class="jm-widget jm-widget--center"><jm-clock seconds="off" pitch="5.4"></jm-clock></div>
+    <div class="jm-widget"><span id="wd"></span><div class="jm-widget__main"><jm-text id="wn" value="26" pitch="6.4"></jm-text><jm-heat id="wm" cols="7" pitch="8"></jm-heat></div></div>
+    <div class="jm-widget">배터리<div class="jm-widget__main"><jm-text value="64%" pitch="5.6"></jm-text><jm-battery value="64" pitch="5"></jm-battery></div>배터리 사용 중</div>
+    <div class="jm-widget">예시 지역<div class="jm-widget__main"><jm-text value="7°" pitch="6.4"></jm-text><jm-icon name="rain" pitch="6"></jm-icon></div>약한 비</div>
+    <div class="jm-widget">걸음<div class="jm-widget__main"><jm-text value="8214" pitch="5.4"></jm-text><jm-meter value="82" cols="20" rows="4" pitch="8" aria-label="목표"></jm-meter></div>목표 10,000걸음</div>
+    <button class="jm-tile" type="button" aria-pressed="true"><jm-icon name="sparkle" pitch="2.6"></jm-icon><span>점 모드<small></small></span></button>
+    <button class="jm-tile" type="button" aria-pressed="false"><jm-icon name="moon" pitch="2.6"></jm-icon><span>방해 금지<small></small></span></button>
+  </div>
+  <p class="jm-caption" style="margin:0">JEOM 로고는 JEOM UI 디자인 시스템을 나타냅니다. 페이지를 복사해 쓸 때는 내 로고로 바꿔 주세요.</p>
+  <footer class="jm-caption">JEOM UI 3.0 · <a href="licenses.txt" style="color:inherit">오픈소스 라이선스</a></footer>
+</main>
+
+<script src="jeom.js"></script>
+<script src="jeom-hangul.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), on = (id, t, f) => $(id).addEventListener(t, f);
+on('theme', 'change', (e) => { document.documentElement.dataset.theme = e.detail.value; });
+on('center', 'action', () => Jeom.snack('가운데 버튼을 눌렀어요', { icon: 'plus' }));
+let t = 0; const feed = () => $('live').push(50 + 28 * Math.sin(t++ * .25) + Math.random() * 16); for (let i = 0; i < 48; i++) feed(); setInterval(() => { if (!document.hidden) feed(); }, 250);
+on('sp', 'input', (e) => { $('speed').value = e.target.value; });
+$('level').parentNode.addEventListener('pointermove', (e) => { const b = $('level').getBoundingClientRect(); $('level').tilt((e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1); });
+const days = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 1)) / 864e5) + 1; $('year').values = Array.from({ length: days }, (_, i) => Math.floor(Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 4));
+on('goal', 'click', () => { $('score').away = +$('score').away + 1; });
+$('faces').innerHTML = [['calm', '차분'], ['happy', '기쁨'], ['surprised', '놀람'], ['sad', '슬픔'], ['sleepy', '졸림'], ['thinking', '생각'], ['love', '좋아함']].map(([m, k]) => `<div><jm-face mood="${m}" pitch="6"></jm-face><div class="jm-caption">${k}</div></div>`).join('');
+on('dial', 'input', (e) => { $('dt').value = e.target.value + '°'; });
+on('slide', 'confirm', (e) => { Jeom.snack('확인했어요', { icon: 'check' }); setTimeout(() => e.target.reset(), 1500); });
+on('hold', 'confirm', (e) => { Jeom.snack('지웠어요', { icon: 'trash', action: '되돌리기', onAction: () => Jeom.snack('되돌렸어요', { icon: 'undo' }) }); setTimeout(() => e.target.reset(), 300); });
+on('pattern', 'pattern', (e) => { $('pt').textContent = '점 ' + e.detail.path.length + '개를 이었어요'; setTimeout(() => e.target.clear(), 900); });
+on('pattern', 'short', () => { $('pt').textContent = '점을 네 개 이상 이어 주세요'; });
+on('keypad', 'complete', (e) => { Jeom.snack('네 자리를 모두 눌렀어요', { icon: 'check' }); e.target.clear(); });
+on('joy', 'move', (e) => { $('jt').value = Math.round(e.detail.x * 100) + ' ' + Math.round(e.detail.y * 100); });
+on('clr', 'click', () => $('editor').clear());
+on('cp', 'click', async () => { try { await navigator.clipboard.writeText($('editor').toText()); Jeom.snack('복사했어요', { icon: 'copy' }); } catch { Jeom.snack('이 브라우저에서는 복사할 수 없어요', { icon: 'alert' }); } });
+on('sb', 'search', (e) => Jeom.snack(e.detail.value + ' 찾기', { icon: 'search' }));
+on('chk', 'click', () => { if (!$('tf').value.trim()) $('tf').error = '이름을 적어 주세요'; else Jeom.snack('저장했어요', { icon: 'check' }); });
+document.querySelectorAll('[data-tr]').forEach((b) => b.addEventListener('click', () => Jeom.transition(() => { const h = document.documentElement, v = h.dataset.theme === 'light' ? 'dark' : 'light'; document.querySelector(`#theme [value=${v}]`).click(); }, { style: b.dataset.tr })));
+on('cds', 'click', () => { const c = $('cd'); if (c.counting) c.pause(); else if (!c.remaining) c.start(); else c.resume(); $('cds').textContent = c.counting ? '멈춤' : '계속'; });
+on('cd', 'finish', () => { $('cds').textContent = '다시'; Jeom.snack('시간이 다 됐어요', { icon: 'alarm' }); });
+const states = [['idle', '대기 중'], ['listening', '듣는 중'], ['thinking', '생각하는 중'], ['speaking', '말하는 중']]; let vi = 0;
+on('vn', 'click', () => { vi = (vi + 1) % 4; $('voice').state = states[vi][0]; $('vt').textContent = states[vi][1]; }); setInterval(() => $('voice').push(Math.random()), 110);
+const cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = 560; cv.height = 340;
+for (let y = 0; y < 340; y++) { const g = 12 + y * 70 / 340 | 0; x.fillStyle = `rgb(${g},${g},${g})`; x.fillRect(0, y, 560, 1); }
+const disc = (c, a, b, r) => { x.fillStyle = c; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }; disc('#f4f4f4', 400, 100, 58); disc('#c8c8c8', 380, 88, 13); disc('#c8c8c8', 418, 120, 9);
+for (let i = 0; i < 560; i++) { x.fillStyle = '#8c8c8c'; x.fillRect(i, 235 - 55 * Math.sin(i / 560 * Math.PI * 1.6 + .4), 1, 340); x.fillStyle = '#050505'; x.fillRect(i, 290 - 40 * Math.abs(Math.sin(i / 560 * Math.PI * 2.2 + 1.9)), 1, 340); }
+$('photo').show(cv);
+on('pf', 'change', (e) => { const f = e.target.files[0]; if (!f) return; const i = new Image(); i.onload = () => { $('photo').show(i); $('photo').setAttribute('alt', '고른 사진'); URL.revokeObjectURL(i.src); }; i.src = URL.createObjectURL(f); });
+on('sn', 'click', () => Jeom.snack('메일을 보관했어요', { icon: 'mail', action: '되돌리기' }));
+on('cf', 'click', async () => { if (await Jeom.confirm({ icon: 'trash', title: '사진을 지울까요?', message: '지우면 되돌릴 수 없습니다.', action: '지우기' })) Jeom.snack('지웠어요', { icon: 'trash' }); });
+let pp = 0; setInterval(() => { if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return; pp = (pp + .05) % 8; $('pager').value = (pp > 4 ? 8 - pp : pp).toFixed(2); }, 60);
+let rn = 1; const fill = () => { $('rl').innerHTML = Array.from({ length: 6 }, (_, i) => `<div class="jm-row"><jm-icon name="mail" pitch="2.2"></jm-icon><span class="jm-row__main">소식 ${rn * 10 - i}</span></div>`).join(''); }; fill();
+on('rf', 'refresh', () => setTimeout(() => { rn++; fill(); $('rf').done(); }, 1200)); on('rb', 'click', () => $('rf').start());
+const now = new Date(), first = new Date(now.getFullYear(), now.getMonth(), 1).getDay(), last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+$('wd').textContent = now.getMonth() + 1 + '월, ' + '일월화수목금토'[now.getDay()] + '요일'; $('wn').value = now.getDate(); $('wm').values = Array(first).fill(-1).concat(Array.from({ length: last }, (_, i) => i < now.getDate() ? 2 : 0)); $('wm').mark = first + now.getDate() - 1; $('wm').setAttribute('aria-label', '이번 달');
+</script>
+</body>
+</html>

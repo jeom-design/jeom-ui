@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<resources>
+    <!-- 기기의 기본 터치음과 DotSound가 겹치지 않도록 기본 터치음을 끕니다 -->
+    <style name="Theme.Sample" parent="Theme.Jeom">
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+</resources>

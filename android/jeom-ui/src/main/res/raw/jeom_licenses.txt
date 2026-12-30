@@ -1,4 +1,6 @@
-JEOM UI 2.0
+JEOM UI 3.0
+
+UI code, Latin dot glyphs, icons and sounds
 
 MIT License
 

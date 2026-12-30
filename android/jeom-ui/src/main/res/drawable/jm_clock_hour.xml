@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | SPDX-License-Identifier: MIT -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="150dp"
+    android:viewportWidth="31"
+    android:viewportHeight="31">
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,15.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,14.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,13.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,12.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,11.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,10.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,9.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,8.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+    <path android:fillColor="@color/jm_widget_on" android:pathData="M15.140,7.500a0.36,0.36 0 1,0 0.72,0a0.36,0.36 0 1,0 -0.72,0z" />
+</vector>

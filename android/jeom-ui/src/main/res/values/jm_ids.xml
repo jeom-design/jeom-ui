@@ -5,4 +5,7 @@
     <item name="jm_action_low_down" type="id" />
     <item name="jm_action_high_up" type="id" />
     <item name="jm_action_high_down" type="id" />
+    <item name="jm_action_next_band" type="id" />
+    <item name="jm_action_refresh" type="id" />
+    <item name="jm_sound" type="id" />
 </resources>
