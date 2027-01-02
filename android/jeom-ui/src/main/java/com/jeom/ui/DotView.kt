@@ -218,3 +218,8 @@ abstract class DotLoopView @JvmOverloads constructor(
         super.onDetachedFromWindow()
     }
 }
+
+/** kotlin.math의 것은 NaN에서 예외를 던집니다. 센서나 계산에서 숫자가 아닌 값이 와도 앱이 꺼지지 않게 0으로 봅니다. */
+internal fun Float.roundToInt(): Int = Math.round(this)
+
+internal fun Double.roundToInt(): Int = if (isNaN()) 0 else Math.round(this).coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt()

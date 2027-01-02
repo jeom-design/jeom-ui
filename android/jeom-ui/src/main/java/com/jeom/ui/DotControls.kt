@@ -15,7 +15,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Checkable
 import android.widget.SeekBar
 import android.widget.Switch
-import kotlin.math.roundToInt
 
 /** 도트 스위치. 켜면 하늘색 */
 class DotSwitch @JvmOverloads constructor(

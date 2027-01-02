@@ -54,12 +54,15 @@ def main():
           "END OF TERMS AND CONDITIONS" in apache, "Gradle Wrapper license")
     oggs = {p.stem: p for p in (WEB / "sound/ogg").glob("*.ogg")}
     wavs = {p.stem for p in (WEB / "sound/wav").glob("*.wav")}
-    sample = ROOT / "android/sample/src/main/res/raw"
-    android = {p.stem: p for folder in (RAW, sample) for p in folder.glob("*.ogg")}
-    check(len(oggs) == 35 and oggs.keys() == wavs == android.keys(), "Sound inventory")
-    for key, path in oggs.items():
-        check(path.read_bytes() == android[key].read_bytes(), "Sound mismatch: " + key)
-    print("OK: MIT, OFL, Apache-2.0, 6 demos, Android notices, 11,172 glyphs, 35 sounds")
+    android = {p.stem: p for p in RAW.glob("*.ogg")}
+    optional = {k for k in oggs if k.startswith(("jeom_alarm_", "jeom_ring_"))}
+    check(len(oggs) == 35 and oggs.keys() == wavs, "Web sound inventory")
+    check(len(optional) == 6 and android.keys() == oggs.keys() - optional,
+          "Android should include only effects and notifications")
+    for key, path in android.items():
+        check(path.read_bytes() == oggs[key].read_bytes(), "Sound mismatch: " + key)
+    print("OK: MIT, OFL, Apache-2.0, 6 demos, Android notices, 11,172 glyphs, "
+          "35 Web and 29 Android sounds")
 
 
 if __name__ == "__main__":

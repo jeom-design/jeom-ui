@@ -164,7 +164,7 @@ function range(a, b, cols) {
 function gauge(value, max, count, radius) {
   var fill = Math.round(Math.max(0, Math.min(1, value / max)) * count), r = { w: radius * 2 + 1, h: Math.ceil(radius * 1.5) + 1, off: [], dim: [], on: [], sky: [] };
   for (var i = 0; i < count; i++) {
-    var a = (150 + 240 * i / (count - 1)) * Math.PI / 180, c = Math.cos(a), q = Math.sin(a);
+    var a = (150 + 240 * i / Math.max(1, count - 1)) * Math.PI / 180, c = Math.cos(a), q = Math.sin(a);
     (i < fill - 1 ? r.on : i === fill - 1 ? r.sky : r.off).push([radius + c * radius, radius + q * radius]);
     if (i % 5 === 0) r.dim.push([radius + c * (radius - 1.6), radius + q * (radius - 1.6)]);
   }
@@ -484,6 +484,8 @@ function draw(host, shape, p, ratio) {
   svg.setAttribute('viewBox', '0 0 ' + n(W) + ' ' + n(H)); svg.setAttribute('width', n(W)); svg.setAttribute('height', n(H));
   LAYERS.forEach(function (k) { host._p[k].setAttribute('d', path(shape[k] || [], p)); host._p[k].setAttribute('stroke-width', n(p * (ratio || Jeom.RATIO))); });
 }
+// 점의 개수를 정하는 속성. 정수로 맞추고 너무 큰 값은 막습니다. 숫자가 아닌 값은 기본값(목록에서는 0)으로 봅니다
+var SIZE = { cols: 512, rows: 512, radius: 128, count: 512, length: 64 };
 function define(name, attrs, proto) {
   class E extends HTMLElement {
     static get formAssociated() { return !!proto.form; }
@@ -495,8 +497,8 @@ function define(name, attrs, proto) {
     connectedCallback() { live.add(this); if (!this._ready) { this._ready = true; this._init = { value: this.getAttribute('value'), values: this.getAttribute('values'), checked: this.getAttribute('checked') }; if (proto.init) proto.init.call(this); } this.render(); }
     disconnectedCallback() { live.delete(this); if (proto.stop) proto.stop.call(this); }
     attributeChangedCallback() { if (this._ready) this.render(); }
-    num(a, d) { var v = parseFloat(this.getAttribute(a)); return isNaN(v) ? d : v; }
-    list(a) { return (this.getAttribute(a) || '').split(',').filter(function (s) { return s.trim() !== ''; }).map(Number); }
+    num(a, d) { var v = parseFloat(this.getAttribute(a)); if (!isFinite(v)) return d; if (a === 'pitch') return v > 0 ? v : d; return SIZE[a] ? Math.max(1, Math.min(SIZE[a], Math.round(v))) : v; }
+    list(a) { return (this.getAttribute(a) || '').split(',').filter(function (s) { return s.trim() !== ''; }).map(function (s) { var v = Number(s); return isFinite(v) ? v : 0; }); }
     label(t, role) { if (!this.hasAttribute('aria-hidden')) { this.setAttribute('role', role || 'img'); if (!this.hasAttribute('aria-label') || this._auto) { this._auto = true; this.setAttribute('aria-label', t); } } }
     render() { proto.render.call(this); if (this._in && this._in.setFormValue) this._in.setFormValue(off(this) ? null : proto.form.call(this)); }
   }
@@ -1109,7 +1111,7 @@ define('jm-textfield', ['label', 'help', 'error', 'placeholder', 'maxlength', 'd
   s.removeAttribute('name'); s._l = el('label', { for: id }); s._h = el('span', { id: id + 'h', 'aria-live': 'polite' }); s._i = el('jm-icon', { name: 'alert', pitch: 1.8 }); s._n = el('span', { class: 'end', 'aria-hidden': 'true' });
   s.replaceChildren(el('div', { class: 'jm-field' }, [s._l, i, el('div', { class: 'jm-help' }, [s._i, s._h, s._n])])); i.addEventListener('input', function () { if (s.hasAttribute('error')) s.removeAttribute('error'); else s.render(); });
 }, render: function () {
-  var s = this, e = s.getAttribute('error'); if (e && s._was != null && s._was !== e) cue('error', s); s._was = e || ''; var m = s.getAttribute('maxlength'), i = s.input; s._l.textContent = s.getAttribute('label') || ''; i.placeholder = s.getAttribute('placeholder') || ''; if (m) i.maxLength = +m; i.disabled = off(s);
+  var s = this, e = s.getAttribute('error'); if (e && s._was != null && s._was !== e) cue('error', s); s._was = e || ''; var m = s.getAttribute('maxlength'), i = s.input; s._l.textContent = s.getAttribute('label') || ''; i.placeholder = s.getAttribute('placeholder') || ''; if (m > 0) i.maxLength = +m; else m = 0; i.disabled = off(s);
   if (e) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); s._i.hidden = !e; s._h.classList.toggle('jm-error', !!e); if (s._h.textContent !== (e || s.getAttribute('help') || '')) s._h.textContent = e || s.getAttribute('help') || ''; s._n.textContent = m ? i.value.length + ' / ' + m : '';
 } });
 

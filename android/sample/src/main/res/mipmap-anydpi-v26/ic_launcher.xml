@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-FileCopyrightText: 2026 JEOM UI contributors | JEOM UI 디자인 시스템의 로고입니다. 내 앱의 로고나 아이콘으로 쓰지 마세요. 규칙은 brand/README.md를 보세요. -->
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background" />
-    <foreground android:drawable="@drawable/ic_launcher_foreground" />
-    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
-</adaptive-icon>

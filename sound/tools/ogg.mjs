@@ -6,8 +6,8 @@ import { createServer } from 'node:http';
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const WAV = new URL('../../web/sound/wav/', import.meta.url), OGG = new URL('../../web/sound/ogg/', import.meta.url), PORT = 4174;
-// Android에도 같은 파일을 넣습니다. 효과음과 알림은 라이브러리에, 큰 벨소리와 알람은 예제 앱에
-const raw = (n) => new URL(`../../android/${/_(ring|alarm)_/.test(n) ? 'sample' : 'jeom-ui'}/src/main/res/raw/${n}.ogg`, import.meta.url);
+// 효과음과 알림은 Android 라이브러리에도 넣습니다. 벨소리와 알람은 커서 뺍니다
+const raw = (n) => new URL(`../../android/jeom-ui/src/main/res/raw/${n}.ogg`, import.meta.url);
 const names = readdirSync(WAV).filter((f) => f.endsWith('.wav')).map((f) => f.slice(0, -4));
 mkdirSync(OGG, { recursive: true });
 
@@ -50,7 +50,7 @@ createServer(async (q, r) => {
   const [, dir, name] = q.url.split('/');
   if (q.method === 'GET' && !dir) return r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(`<!doctype html><title>OGG 만들기</title><pre id="log"></pre><script>(${work})(${JSON.stringify(names)}).catch((e) => { document.getElementById('log').textContent += '실패: ' + e; });</script>`);
   if (q.method === 'GET' && dir === 'wav' && names.includes(name)) return r.writeHead(200).end(readFileSync(new URL(name + '.wav', WAV)));
-  if (q.method === 'POST' && dir === 'ogg' && names.includes(name)) { const b = await body(q); writeFileSync(new URL(name + '.ogg', OGG), b); writeFileSync(raw(name), b); return r.writeHead(204).end(); }
+  if (q.method === 'POST' && dir === 'ogg' && names.includes(name)) { const b = await body(q); writeFileSync(new URL(name + '.ogg', OGG), b); if (!/_(ring|alarm)_/.test(name)) writeFileSync(raw(name), b); return r.writeHead(204).end(); }
   if (q.method === 'POST' && dir === 'done') { console.table(JSON.parse(await body(q))); r.writeHead(204).end(); return setTimeout(() => process.exit(0), 500); }
   r.writeHead(404).end();
 }).listen(PORT, '127.0.0.1', () => console.log(`Chrome이나 Edge로 여세요: http://localhost:${PORT}/`));

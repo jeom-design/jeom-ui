@@ -27,7 +27,6 @@ import android.widget.RemoteViews
 import java.util.Calendar
 import kotlin.math.ceil
 import kotlin.math.max
-import kotlin.math.roundToInt
 
 /** 도트 모양의 다섯 색 */
 class DotColors(val off: Int, val control: Int, val dim: Int, val on: Int, val accent: Int) {

@@ -25,7 +25,6 @@ import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.PI
 import kotlin.math.max
-import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 private fun View.click() = performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)

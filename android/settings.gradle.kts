@@ -17,4 +17,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "jeom-ui"
-include(":jeom-ui", ":sample")
+include(":jeom-ui")

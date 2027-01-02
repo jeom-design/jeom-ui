@@ -11,7 +11,7 @@
 - **움직임과 화면 부품 (18):** `DotTransition` `DotCountdownView` `DotVoiceView` `DotImageView` `DotButton` `DotPullRefresh` `DotBottomBar`(모양 5가지) `DotNavRail` `DotAppBar` `DotSnack` `DotDialog` `DotPagerDots` `DotSkeletonView` `DotEmptyView` `DotListRow` `DotFold` `DotTimeline` `DotPlayerBar`
 - **위젯과 알림 (8):** `DotClockWidget` `DotDateWidget` `DotBatteryWidget` `DotWeatherWidget` `DotGoalWidget` `DotMusicWidget` `DotNotification` `DotTileService`
 - **도구:** `DotGrid` `DotShapes` `DotRender` `DotColors` `DotLoopView` `DotWidget`
-- 예제 앱 `android/sample`과 Gradle 설정
+- Gradle 설정
 
 ### 추가 (웹)
 
@@ -48,3 +48,9 @@ Android에 더한 컴포넌트를 웹에서도 씁니다. 보기는 `web/new.htm
 - Kotlin 2.2에 맞춰 `kotlinOptions`를 `compilerOptions`로 바꿨습니다.
 
 2.0의 Android 클래스와 웹 요소, 속성 이름은 그대로라 쓰던 코드를 고칠 필요가 없습니다.
+
+### 고친 것
+
+- **Android:** 센서나 계산에서 숫자가 아닌 값(NaN)이 들어와도 앱이 꺼지지 않습니다. 0으로 봅니다.
+- **웹:** 숫자가 아닌 값은 기본값(목록에서는 0)으로 보고, `cols` `rows` 같은 크기에 0이나 소수를 줘도 그리기가 멈추지 않습니다.
+- **웹:** 경로(`jm-path`)와 바닥글(`jm-foot`)의 링크를 누르기 쉽게 넓혔습니다.

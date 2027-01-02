@@ -36,7 +36,7 @@ alarm.stop();
 
 ## Android
 
-효과음과 알림은 라이브러리에 들어 있습니다. 벨소리와 알람은 커서(6개에 약 1.5MB) 넣지 않았습니다. 필요한 것만 `android/sample/src/main/res/raw`에서 내 앱의 `res/raw`로 복사하세요.
+효과음과 알림은 라이브러리에 들어 있습니다. 벨소리와 알람은 커서(6개에 약 1.5MB) 넣지 않았습니다. 필요한 것만 `web/sound/ogg`에서 내 앱의 `res/raw`로 복사하세요.
 
 ```kotlin
 DotSound.setEnabled(context, true)              // 켜고 끄기. 다음에 열어도 그대로입니다
@@ -53,7 +53,7 @@ DotNotification.channel(context, "message", "메시지", com.jeom.ui.R.raw.jeom_
 ```
 
 - 효과음은 기기의 시스템 소리 크기를 따르고, 무음이나 진동 모드에서는 나지 않습니다.
-- 기기의 기본 터치음과 겹치지 않게 하려면 내 앱 테마에 `<item name="android:soundEffectsEnabled">false</item>`를 넣으세요. 예제 앱이 이렇게 합니다.
+- 기기의 기본 터치음과 겹치지 않게 하려면 내 앱 테마에 `<item name="android:soundEffectsEnabled">false</item>`를 넣으세요.
 - 알림 채널은 한 번 만들면 코드로 소리를 바꿀 수 없습니다. 바꾸려면 채널 id를 새로 정하세요.
 
 ## 한 번에 하나만

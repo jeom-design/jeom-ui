@@ -10,7 +10,6 @@ import android.widget.ProgressBar
 import java.util.Calendar
 import java.util.GregorianCalendar
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
 private fun AccessibilityNodeInfo.progress(top: Float, value: Float) {
     className = ProgressBar::class.java.name

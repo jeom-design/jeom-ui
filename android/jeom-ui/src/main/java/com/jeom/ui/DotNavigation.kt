@@ -22,7 +22,6 @@ import kotlin.math.floor
 import kotlin.math.log10
 import kotlin.math.max
 import kotlin.math.pow
-import kotlin.math.roundToInt
 
 private fun dotPaint() = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     style = Paint.Style.STROKE

@@ -20,6 +20,7 @@
 .faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 28px 12px; text-align: center; } .faces .jm-caption { margin-top: 10px; }
 .widgets { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 16px; } .widgets .jm-tile { align-self: start; }
 @media (min-width: 700px) { .widgets { grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); } }
+@media (max-width: 360px) { .grid > .jm-card { padding: 20px 12px; } .phone jm-tabbar[variant=pill] { margin: 0 0 6px; } }
 </style>
 </head>
 <body class="jm">

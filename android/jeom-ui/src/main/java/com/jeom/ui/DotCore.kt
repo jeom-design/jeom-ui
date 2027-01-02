@@ -9,7 +9,6 @@ import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /** 점 좌표 목록. 간격 1을 기준으로 x, y를 번갈아 담습니다. */

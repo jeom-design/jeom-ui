@@ -11,7 +11,9 @@
 
 [Website](https://jeom-design.github.io/) · [Documentation](https://jeom-design.github.io/start.html) · [Components](https://jeom-design.github.io/components.html) · [JEOM for AI](https://jeom-design.github.io/ai.html)
 
-[3.0 컴포넌트 데모](https://jeom-design.github.io/assets/jeom-ui/web/new.html) · [사운드 데모](https://jeom-design.github.io/assets/jeom-ui/web/sound.html) · [Android 예제 앱](android/sample)
+[3.0 컴포넌트 데모](https://jeom-design.github.io/assets/jeom-ui/web/new.html) · [사운드 데모](https://jeom-design.github.io/assets/jeom-ui/web/sound.html) · [Android 라이브러리](android/jeom-ui)
+
+[3.0 소개 영상](https://jeom-design.github.io/#keynote) · [Web 개발 가이드](https://jeom-design.github.io/start.html#guide-web) · [Android 개발 가이드](https://jeom-design.github.io/start.html#guide-android)
 
 ## 3.0에서 달라진 점
 
@@ -26,7 +28,6 @@ Android와 웹에 컴포넌트를 크게 늘렸습니다. 두 쪽이 같은 규�
 - **사운드:** 효과음 26개, 알림 3개, 벨소리 3개, 알람 3개. 켜면 컴포넌트가 상황에 맞는 소리를 스스로 냅니다
 - **아이콘:** 134개에서 303개로. 음식, 건강과 운동 묶음이 생겼습니다. 웹에서도 똑같이 씁니다.
 - **앱 밖:** 홈 화면 위젯 6개, 진행 알림, 빠른 설정 타일 (Android만. 웹에는 같은 모양의 카드와 타일이 있습니다)
-- **예제 앱:** `android` 폴더를 Android Studio로 열면 바로 실행할 수 있습니다.
 
 웹에서는 `web/new.html`에서 새 요소를 만져 보고, `web/sound.html`에서 소리를 들어 볼 수 있습니다. 전체 목록은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
@@ -190,9 +191,7 @@ Jeom.image(Jeom.shapes.battery(.6), { pitch: 8 }).toDataURL();     // 공유 이
 
 ## Android
 
-### 예제 앱 실행
-
-Android Studio에서 `android` 폴더를 열고 `sample`을 실행하세요. 처음 열 때 Gradle과 플러그인을 내려받습니다.
+`android/jeom-ui`는 앱에 넣어 쓰는 라이브러리 모듈입니다. 실행할 수 있는 앱은 들어 있지 않습니다.
 설정은 AGP 8.13.2, Kotlin 2.2.21, Gradle 8.14.3, JDK 17 이상, compileSdk 35에 맞춰 두었습니다.
 
 ### 내 앱에 넣기
@@ -201,7 +200,7 @@ Android Studio에서 `android` 폴더를 열고 `sample`을 실행하세요. 처
 2. 앱 `build.gradle.kts`에 `implementation(project(":jeom-ui"))`를 더합니다.
 3. AGP 9 이상을 쓰는 프로젝트라면 `jeom-ui/build.gradle.kts`에서 `id("org.jetbrains.kotlin.android")` 줄을 지우세요. Kotlin이 AGP에 들어 있습니다.
 
-최소 버전은 Android 7.0(API 24)이고 다른 라이브러리는 필요 없습니다. XML 예제는 `android/sample/src/main/res/layout`에 있으니 필요한 부분을 복사해 쓰세요.
+최소 버전은 Android 7.0(API 24)이고 다른 라이브러리는 필요 없습니다. 2.0 뷰의 XML 예제는 [`jm_sample_components.xml`](android/jeom-ui/src/main/res/layout/jm_sample_components.xml)에 있고, 3.0 뷰의 속성은 아래 표에 있습니다.
 
 ```xml
 <com.jeom.ui.DotTextView
@@ -301,7 +300,14 @@ DotDialog(this).icon("trash").title("지울까요?").message("되돌릴 수 없�
 | `center` | 가운데 큰 버튼 | 글쓰기, 찍기 |
 | `ring` | 아이콘만, 고른 아이콘을 점이 감쌈 | 누구나 아는 아이콘 |
 
-`pill`은 좌우와 아래에 16dp쯤 띄워 놓으세요. `center`는 위쪽 24dp가 버튼이 튀어나오는 자리라 비어 보입니다. 시스템 내비게이션 바만큼의 여백은 앱에서 더합니다(예제의 `padForSystemBars`).
+`pill`은 좌우와 아래에 16dp쯤 띄워 놓으세요. `center`는 위쪽 24dp가 버튼이 튀어나오는 자리라 비어 보입니다. Android 15부터는 화면이 시스템 바 밑까지 그려지므로 그만큼의 여백은 앱에서 더합니다.
+
+```kotlin
+root.setOnApplyWindowInsetsListener { view, insets ->
+    view.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+    insets
+}
+```
 
 패턴과 비밀번호는 값을 넘겨주기만 합니다. 앱에서 저장할 때는 원문 대신 안전한 방식(기기 인증, Keystore)을 쓰고 로그에 남기지 마세요.
 `DotPatternLock`, `DotJoystick`, `DotEditor`는 화면 읽기 프로그램으로 쓰기 어려우니 다른 방법을 함께 제공하세요.
@@ -327,7 +333,36 @@ DotWeatherWidget.update(this, WeatherWidget::class.java, "서울", 7, "rain", "�
 
 `clock`, `date`, `battery`, `weather`, `goal`, `music`이 있습니다. 직접 만들려면 `DotWidget`을 이어받아 `card(...)`를 쓰세요. 뷰를 못 쓰는 곳에는 `DotRender.bitmap(context, DotCore.text("8214"), 6f)`로 그림을 만들어 넣습니다.
 
-알림은 `DotNotification.channel(...)`과 `DotNotification.progress(...)`, 빠른 설정 타일은 `DotTileService`를 쓰고, 전체 예제는 `android/sample`에 있습니다.
+### 알림과 빠른 설정 타일
+
+```kotlin
+// Android 13부터는 POST_NOTIFICATIONS 권한을 먼저 받아야 합니다
+DotNotification.channel(this, "progress", "진행 상황")
+val notification = DotNotification.progress(this, "progress", "download", "사진 옮기는 중", "128장 중 82장", 82f, 128f)
+getSystemService(NotificationManager::class.java).notify(1, notification)
+```
+
+```kotlin
+class DotTile : DotTileService() {
+    override val icon = "sparkle"
+    override val title get() = "점 모드"
+    private val store get() = getSharedPreferences("settings", Context.MODE_PRIVATE)
+    override fun isOn() = store.getBoolean("dot_mode", false)
+    override fun onToggle(on: Boolean) = store.edit().putBoolean("dot_mode", on).apply()
+}
+```
+
+```xml
+<service android:name=".DotTile" android:exported="true" android:label="점 모드"
+    android:icon="@drawable/tile_icon"
+    android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+    <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+    </intent-filter>
+</service>
+```
+
+`tile_icon`은 빠른 설정 편집 화면에 보이는 단색 아이콘입니다. 내 앱의 것을 넣으세요.
 
 ### 테마
 
@@ -365,7 +400,7 @@ DotSound.setEnabled(context, true)
 | 코드, 영문·숫자 도트 글꼴, 아이콘, 사운드, 문서 | [MIT](LICENSE) |
 | 도트 한글 데이터(`jeom-hangul.js`, `jeom_hangul.bin`) | [SIL OFL 1.1](LICENSES/OFL-1.1-Galmuri.txt), Galmuri11 Condensed © 2019–2025 Lee Minseo |
 | Gradle Wrapper | [Apache License 2.0](LICENSES/Apache-2.0-Gradle.txt) |
-| JEOM UI 로고(`brand/`, 웹 아이콘, 데모와 예제 앱의 로고) | MIT 아님. JEOM UI를 가리키는 출처 표기용, [로고 사용 규칙](brand/README.md) |
+| JEOM UI 로고(`brand/`, 웹 아이콘, 데모 페이지의 로고) | MIT 아님. JEOM UI를 가리키는 출처 표기용, [로고 사용 규칙](brand/README.md) |
 
 개인과 회사 모두 상업용으로 쓸 수 있습니다. 배포할 때는 이렇게 하세요.
 

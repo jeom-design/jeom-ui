@@ -45,16 +45,18 @@ class DotSegmented @JvmOverloads constructor(
 ) : LinearLayout(context, attrs, defStyleAttr) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private var at = 0f
+    private var mover: ValueAnimator? = null
     var onSelect: ((Int) -> Unit)? = null
     var items: List<String> = emptyList()
         set(value) { field = value; build() }
     var selected = 0
         set(value) {
             val from = at
+            mover?.cancel()
             field = value
             paint()
             if (!motionOn() || !isAttachedToWindow || !isShown) { at = value.toFloat(); invalidate(); return }
-            ValueAnimator.ofFloat(from, value.toFloat()).apply {
+            mover = ValueAnimator.ofFloat(from, value.toFloat()).apply {
                 duration = 180
                 addUpdateListener { at = it.animatedValue as Float; invalidate() }
                 start()

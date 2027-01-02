@@ -18,7 +18,6 @@ import android.widget.TextView
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
-import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /** 아이콘, 이름, 새 소식 점으로 된 한 칸 */

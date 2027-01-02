@@ -32,7 +32,6 @@ import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 private fun dots() = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -504,10 +503,13 @@ class DotPullRefresh @JvmOverloads constructor(
         header.alpha = (offset / rest).coerceIn(0f, 1f)
     }
 
+    private var slider: ValueAnimator? = null
+
     private fun slide(to: Float) {
+        slider?.cancel()
         val from = content?.translationY ?: 0f
         if (!motionOn() || !isAttachedToWindow) { place(to); return }
-        ValueAnimator.ofFloat(from, to).apply {
+        slider = ValueAnimator.ofFloat(from, to).apply {
             duration = 220
             addUpdateListener { place(it.animatedValue as Float) }
             start()
@@ -527,7 +529,7 @@ class DotPullRefresh @JvmOverloads constructor(
     private fun begins(event: MotionEvent): Boolean {
         val dy = event.y - startY
         if (dy <= slop || dy <= abs(event.x - startX) || content?.canScrollVertically(-1) == true) return false
-        pulling = true
+        slider?.cancel(); pulling = true
         startY = event.y
         parent?.requestDisallowInterceptTouchEvent(true)
         return true
