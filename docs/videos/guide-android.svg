@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="138" viewBox="0 0 480 138" role="img" aria-labelledby="title">
+  <title id="title">Android 개발 가이드 · 10:43 · Kotlin · XML</title>
+  <rect x="5" y="5" width="470" height="128" rx="20" fill="#101114" stroke="#303338" stroke-width="1.5"/>
+  <circle cx="57" cy="69" r="31" fill="#7EC8F8"/>
+  <path d="M50 56Q48 55 48 58V80Q48 83 50 82L70 71Q73 69 70 67Z" fill="#0A0A0B"/>
+  <text x="108" y="63" fill="#F5F5F5" font-family="Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" letter-spacing="-.45">Android 개발 가이드</text>
+  <text x="109" y="93" fill="#7EC8F8" font-family="Consolas,Menlo,monospace" font-size="17" font-weight="bold">10:43</text>
+  <text x="175" y="93" fill="#B7BBC2" font-family="Arial,sans-serif" font-weight="500" font-size="16">Kotlin · XML</text>
+  <g stroke-linecap="round" stroke-width="5.6" fill="none">
+    <path stroke="#292C31" stroke-dasharray=".01 9.99" d="M326 29h121M326 39h121M326 49h121M326 59h121M326 69h121M326 79h121M326 89h121M326 99h121M326 109h121"/>
+    <path stroke="#EAF1F6" d="M356 39h.01M356 49h.01M356 59h.01M356 69h.01M356 79h.01M356 89h.01M356 99h.01M366 29h.01M366 109h.01M376 29h.01M376 109h.01M386 29h.01M386 109h.01M396 29h.01M396 109h.01M406 29h.01M406 109h.01M416 39h.01M416 49h.01M416 59h.01M416 69h.01M416 79h.01M416 89h.01M416 99h.01"/>
+    <path stroke="#7EC8F8" d="M376 89h.01M386 49h.01M386 89h.01M396 89h.01"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="138" viewBox="0 0 480 138" role="img" aria-labelledby="title">
+  <title id="title">한국어 소개 영상 · 06:41 · JEOM UI 3.0</title>
+  <rect x="5" y="5" width="470" height="128" rx="20" fill="#101114" stroke="#303338" stroke-width="1.5"/>
+  <circle cx="57" cy="69" r="31" fill="#7EC8F8"/>
+  <path d="M50 56Q48 55 48 58V80Q48 83 50 82L70 71Q73 69 70 67Z" fill="#0A0A0B"/>
+  <text x="108" y="63" fill="#F5F5F5" font-family="Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="23" font-weight="700" letter-spacing="-.45">한국어 소개 영상</text>
+  <text x="109" y="93" fill="#7EC8F8" font-family="Consolas,Menlo,monospace" font-size="17" font-weight="bold">06:41</text>
+  <text x="175" y="93" fill="#B7BBC2" font-family="Arial,sans-serif" font-weight="500" font-size="16">JEOM UI 3.0</text>
+  <g stroke-linecap="round" stroke-width="5.6" fill="none">
+    <path stroke="#292C31" stroke-dasharray=".01 9.99" d="M326 29h121M326 39h121M326 49h121M326 59h121M326 69h121M326 79h121M326 89h121M326 99h121M326 109h121"/>
+    <path stroke="#EAF1F6" d="M326 69h.01M336 59h.01M336 69h.01M336 79h.01M346 49h.01M346 59h.01M346 69h.01M346 79h.01M346 89h.01M356 59h.01M356 69h.01M356 79h.01M396 59h.01M396 69h.01M396 79h.01M406 69h.01M416 49h.01M416 59h.01M416 69h.01M416 79h.01M416 89h.01M426 39h.01M426 49h.01M426 59h.01M426 69h.01M426 79h.01M426 89h.01M426 99h.01M436 59h.01M436 69h.01M436 79h.01M446 69h.01"/>
+    <path stroke="#7EC8F8" d="M366 39h.01M366 49h.01M366 59h.01M366 69h.01M366 79h.01M366 89h.01M366 99h.01M376 29h.01M376 39h.01M376 49h.01M376 59h.01M376 69h.01M376 79h.01M376 89h.01M376 99h.01M376 109h.01M386 39h.01M386 49h.01M386 59h.01M386 69h.01M386 79h.01M386 89h.01M386 99h.01"/>
+  </g>
+</svg>

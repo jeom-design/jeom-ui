@@ -13,7 +13,23 @@
 
 [3.0 컴포넌트 데모](https://jeom-design.github.io/assets/jeom-ui/web/new.html) · [사운드 데모](https://jeom-design.github.io/assets/jeom-ui/web/sound.html) · [Android 라이브러리](android/jeom-ui)
 
-[3.0 소개 영상](https://jeom-design.github.io/#keynote) · [Web 개발 가이드](https://jeom-design.github.io/start.html#guide-web) · [Android 개발 가이드](https://jeom-design.github.io/start.html#guide-android)
+## 영상으로 시작하기
+
+<p align="center">
+  <a href="https://jeom-design.github.io/assets/videos/overview-ko.mp4"><img src="docs/videos/overview-ko.svg" width="410" alt="▶ JEOM UI 3.0 한국어 소개 영상 · 06:41" /></a>
+  <a href="https://jeom-design.github.io/assets/videos/overview-en.mp4"><img src="docs/videos/overview-en.svg" width="410" alt="▶ JEOM UI 3.0 English Overview · 06:32" /></a>
+  <br />
+  <a href="https://jeom-design.github.io/assets/videos/guide-web.mp4"><img src="docs/videos/guide-web.svg" width="410" alt="▶ Web 개발 가이드 · HTML, CSS, JS · 11:32" /></a>
+  <a href="https://jeom-design.github.io/assets/videos/guide-android.mp4"><img src="docs/videos/guide-android.svg" width="410" alt="▶ Android 개발 가이드 · Kotlin, XML · 10:43" /></a>
+</p>
+
+<div align="center">
+
+**챕터** &nbsp; [한국어](https://jeom-design.github.io/?lang=ko#keynote) · [English](https://jeom-design.github.io/?lang=en#keynote) · [Web](https://jeom-design.github.io/start.html#guide-web) · [Android](https://jeom-design.github.io/start.html#guide-android)
+
+<sub>두 개발 가이드는 영어 음성과 한국어 자막으로 제공됩니다.</sub>
+
+</div>
 
 ## 3.0에서 달라진 점
 
